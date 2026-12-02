@@ -552,6 +552,47 @@ a { color: inherit; }
   .js .hero--pin .hero__pin { position: relative; height: auto; }
 }
 
+/* ==========================================================================
+   Сборка знака по этапам на первом экране:
+   ось (задача) → кольцо «С» (цикл) → точка (факт), импульс как у нейрона.
+   Классы st-0 / st-1 / st-2 ставит скрипт; без скрипта знак сразу собран
+   ========================================================================== */
+.mark--hero.st-0 .mark__ring, .mark--hero.st-0 .mark__dot { opacity: 0; transition: none; }
+.mark--hero.st-0 .mark__axis { animation: axisIn .7s cubic-bezier(.3, 1.3, .5, 1) both; }
+.mark--hero.st-1 .mark__dot { opacity: 0; transition: none; }
+.mark--hero.st-1 .mark__ring { animation: ringDraw 1s ease-in-out both; }
+.mark--hero.st-1 .mark__ring-g { animation: spin 1.3s cubic-bezier(.6, 0, .3, 1) .9s 1; }
+.mark--hero.st-2 .mark__dot { animation: dotPop .6s cubic-bezier(.3, 1.6, .5, 1) both, dotBreathe 6s ease-in-out 1.4s infinite; }
+.stage__mark::after {
+  content: ""; position: absolute; left: 77%; top: 50%; width: 14%; aspect-ratio: 1; border-radius: 50%;
+  translate: -50% -50%; border: 2px solid var(--honey); opacity: 0; pointer-events: none;
+}
+.stage.st-2 .stage__mark::after { animation: pulse 2.4s ease-out .5s infinite; }
+@keyframes pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(3.2); } }
+
+/* Подписи частей знака, как на схеме */
+.callout {
+  position: absolute; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  opacity: .28; transition: opacity .5s;
+}
+.callout b { font-weight: 500; color: var(--t-text); }
+.callout::before { content: ""; position: absolute; top: 50%; height: 1px; width: 24px; background: currentColor; opacity: .5; }
+.callout.on { opacity: 1; }
+.callout--axis { left: 58%; top: 2%; padding-left: 30px; }
+.callout--axis::before { left: 0; }
+.callout--ring { right: 86%; top: 70%; padding-right: 30px; }
+.callout--ring::before { right: 0; }
+.callout--dot { left: 90%; top: 47%; padding-left: 30px; }
+.callout--dot::before { left: 0; }
+@media (max-width: 599px) {
+  .callout { font-size: 10px; }
+  .callout--axis, .callout--dot { padding-left: 18px; }
+  .callout--ring { padding-right: 18px; }
+  .callout::before { width: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .callout { opacity: 1; } }
+
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -593,7 +634,7 @@ a { color: inherit; }
 
   <main id="main">
     <!-- ===== 4.2. Первый экран: главы «задача → цикл → факт» на прокрутке ===== -->
-    <section class="hero hero--pin" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__pin">
         <div class="hero__bg grid-bg" aria-hidden="true"></div>
         <div class="hero__word" aria-hidden="true">ФАКТ</div>
@@ -616,20 +657,12 @@ a { color: inherit; }
           <div class="stage" id="stage">
             <span class="stage__orbit stage__orbit--2" aria-hidden="true"></span>
             <span class="stage__orbit stage__orbit--1" aria-hidden="true"></span>
-            <div class="stage__mark"><svg class="mark mark--full mark--onview play" viewBox="0 0 100 100" role="img" aria-label="Знак Фактума: ось, кольцо и медовая точка"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
+            <div class="stage__mark"><svg class="mark mark--hero st-2" viewBox="0 0 100 100" role="img" aria-label="Знак Фактума собирается: ось — задача, кольцо — цикл, точка — факт"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg>
+              <span class="callout callout--axis" data-st="0" aria-hidden="true"><b>01</b>задача</span>
+              <span class="callout callout--ring" data-st="1" aria-hidden="true"><b>02</b>цикл</span>
+              <span class="callout callout--dot" data-st="2" aria-hidden="true"><b>03</b>факт</span>
+            </div>
             <span class="stage__status" id="stage-status" data-state="done" aria-hidden="true"><i></i><span>факт готов · 08:30</span></span>
-            <div class="stage__note" aria-hidden="true"><div class="notice notice--sm" data-notice>
-              <div class="notice__head">
-                <img class="notice__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LjQutC+0L3QutCwPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMUMxNjEyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQgMTQpIHNjYWxlKDAuNzIpIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTYiIHkxPSI4NCIgeDI9Ijg0IiB5Mj0iMTYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I0NTMyQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5NzczRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMzQuNyAzNC45IiB0cmFuc2Zvcm09InJvdGF0ZSgzNyA1MCA1MCkiLz48cmVjdCB4PSI0NS41IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI4NCIgcng9IjQuNSIgZmlsbD0iI0Y2RUVFNCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNTAiIHI9IjciIGZpbGw9IiNFOEIwNEEiLz48L2c+PC9zdmc+Cg==" alt="" width="34" height="34">
-                <span class="notice__name">Фактум</span>
-                <span class="notice__time">08:30</span>
-              </div>
-              <ul class="notice__list">
-                <li class="notice__row" style="--i:0"><span class="notice__dot notice__dot--ok" aria-hidden="true"></span>Касса и банк сошлись</li>
-                <li class="notice__row" style="--i:1"><span class="notice__dot notice__dot--need" aria-hidden="true"></span>Склад: у 3 позиций срок через 7 дней</li>
-                <li class="notice__row" style="--i:2"><span class="notice__dot notice__dot--need" aria-hidden="true"></span>Точка 2 не прислала фотоотчёт</li>
-              </ul>
-            </div></div>
           </div>
         </div>
         <div class="hero__progress" aria-hidden="true"><i id="hero-progress"></i></div>
@@ -966,63 +999,58 @@ a { color: inherit; }
   }
 
   /* ---------- Первый экран: главы «задача → цикл → факт» по прокрутке ---------- */
-  var hero = $('#top');
+  /* Знак собирается по этапам: 01 ось — задача → 02 кольцо — цикл → 03 точка — факт.
+     Повторяется, пока первый экран виден. */
   var stage = $('#stage');
-  var heroMark = stage ? stage.querySelector('.mark') : null;
+  var heroMark = stage ? stage.querySelector('.mark--hero') : null;
   var status = $('#stage-status');
   var chapterText = $('#chapter-text');
-  var progress = $('#hero-progress');
   var chapterBtns = $$('.chapters button');
-  var CHAPTERS = [
-    { mark: 'mark--axis', state: 'idle', status: 'агент ждёт задачу', text: 'Вы один раз объясняете, что и как проверять.' },
-    { mark: 'mark--work', state: 'work', status: 'агент работает · цикл', text: 'Агент каждый день сам сверяет данные по вашим правилам.' },
-    { mark: '', state: 'done', status: 'факт готов · 08:30', text: 'Вам приходит короткое сообщение с чеками и фото.' }
+  var callouts = $$('.callout');
+  var STAGES = [
+    { state: 'idle', status: 'задача поставлена', text: 'Вы один раз объясняете, что и как проверять.' },
+    { state: 'work', status: 'агент работает · цикл', text: 'Агент каждый день сам сверяет данные по вашим правилам.' },
+    { state: 'done', status: 'факт готов · 08:30', text: 'Вам приходит короткое сообщение с чеками и фото.' }
   ];
+  var STEP_MS = [1300, 2400, 5200]; /* сколько держится каждый этап */
+  var ST = ['st-0', 'st-1', 'st-2'];
 
-  if (hero && heroMark && !reduceMotion) {
-    var current = -1;
-    var swapTimer = 0;
-    var setChapter = function (i) {
-      if (i === current) return;
-      current = i;
-      var c = CHAPTERS[i];
-      heroMark.classList.remove('mark--axis', 'mark--work', 'play');
-      if (c.mark) heroMark.classList.add(c.mark);
-      if (i === 2) { void heroMark.getBoundingClientRect(); heroMark.classList.add('play'); }
-      stage.classList.toggle('done', i === 2);
-      status.dataset.state = c.state;
-      status.querySelector('span').textContent = c.status;
-      chapterBtns.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+  function setStage(i) {
+    var c = STAGES[i];
+    ST.forEach(function (s) { heroMark.classList.toggle(s, false); stage.classList.toggle(s, false); });
+    void heroMark.getBoundingClientRect(); /* перезапуск анимации */
+    heroMark.classList.add(ST[i]);
+    stage.classList.add(ST[i]);
+    status.dataset.state = c.state;
+    status.querySelector('span').textContent = c.status;
+    chapterBtns.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    callouts.forEach(function (el) { el.classList.toggle('on', Number(el.dataset.st) <= i); });
+    if (chapterText) {
       chapterText.classList.add('swap');
-      clearTimeout(swapTimer);
-      swapTimer = setTimeout(function () { chapterText.textContent = c.text; chapterText.classList.remove('swap'); }, 220);
-      if (i === 2) {
-        var n = stage.querySelector('[data-notice]');
-        if (n) n.classList.add('in');
-      }
+      setTimeout(function () { chapterText.textContent = c.text; chapterText.classList.toggle('swap', false); }, 200);
+    }
+  }
+
+  if (heroMark && !reduceMotion) {
+    var idx = 0, timer = 0, visible = true;
+    var run = function () {
+      clearTimeout(timer);
+      setStage(idx);
+      timer = setTimeout(function () { idx = (idx + 1) % 3; if (visible) run(); }, STEP_MS[idx]);
     };
-    var updateHero = function () {
-      var r = hero.getBoundingClientRect();
-      var total = Math.max(r.height - window.innerHeight, 1);
-      var p = Math.min(Math.max(-r.top / total, 0), 1);
-      progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-      setChapter(Math.min(2, Math.floor(p * 3)));
-    };
-    window.addEventListener('scroll', updateHero, { passive: true });
-    window.addEventListener('resize', updateHero);
-    updateHero();
+    run();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var was = visible;
+        visible = e[0].isIntersecting;
+        if (visible && !was) { idx = 0; run(); }
+      }, { threshold: 0.2 }).observe(stage);
+    }
     chapterBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var r = hero.getBoundingClientRect();
-        var total = r.height - window.innerHeight;
-        var y = window.scrollY + r.top + (Number(b.dataset.i) + 0.2) * total / 3;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      });
+      b.addEventListener('click', function () { idx = Number(b.dataset.i); run(); });
     });
-  } else if (stage) {
-    /* Без анимации: сразу финальное состояние */
-    stage.classList.add('done');
-    chapterBtns.forEach(function (b) { b.disabled = true; });
+  } else if (heroMark) {
+    setStage(2);
   }
 
   /* ---------- Появление блоков при попадании в окно ---------- */
