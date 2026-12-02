@@ -2,795 +2,555 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Фактум — ИИ-агенты, которые приносят факты</title>
   <meta name="description" content="ИИ-агенты Фактума берут на себя нудные и цикличные операционные задачи: сверки, проверки, отчёты. Вам остаётся готовый факт с доказательством.">
-  <meta name="theme-color" content="#1C1612">
+  <meta name="theme-color" content="#F6EEE4">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Фактум — ИИ-агенты, которые приносят факты">
   <meta property="og:description" content="Задачи — агентам, факты — вам. Нудные и цикличные операционные задачи — по расписанию, без напоминаний.">
   <meta property="og:locale" content="ru_RU">
-  <!-- Для публикации: заменить на абсолютный адрес картинки на боевом домене -->
-  
+  <!-- Для публикации: добавить og:image с абсолютным адресом картинки на боевом домене -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LjQutC+0L3QutCwPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMUMxNjEyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQgMTQpIHNjYWxlKDAuNzIpIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTYiIHkxPSI4NCIgeDI9Ijg0IiB5Mj0iMTYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I0NTMyQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5NzczRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMzQuNyAzNC45IiB0cmFuc2Zvcm09InJvdGF0ZSgzNyA1MCA1MCkiLz48cmVjdCB4PSI0NS41IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI4NCIgcng9IjQuNSIgZmlsbD0iI0Y2RUVFNCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNTAiIHI9IjciIGZpbGw9IiNFOEIwNEEiLz48L2c+PC9zdmc+Cg==">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
   <style>
 /* ==========================================================================
-   Фактум — стили макета
-   Порядок: переменные → база → общие элементы → знак и анимации → секции
+   Фактум — стили макета, светлая технологичная версия
+   Порядок: переменные → база → кнопки и шапка → знак → секции → телефон
    ========================================================================== */
 
-/* ---------- Переменные: цвета, шрифты, отступы ---------- */
+/* ---------- Переменные ---------- */
 :root {
-  /* Цвета из ТЗ, раздел 2 */
-  --bg-dark: #1C1612;
-  --card-dark: #2A211B;
-  --bg-light: #F6EEE4;
-  --text-on-dark: #F6EEE4;
-  --text-on-light: #2A1E17;
-  --muted-on-dark: #CDBBA6;
-  --terracotta-1: #B4532A;
-  --terracotta-2: #D9773F;
+  /* Цвета из ТЗ */
+  --dark: #1C1612;
+  --dark-card: #2A211B;
+  --paper: #F6EEE4;
+  --ink: #2A1E17;
+  --on-dark: #F6EEE4;
+  --muted-dark: #CDBBA6;
+  --t1: #B4532A;
+  --t2: #D9773F;
   --honey: #E8B04A;
 
-  /* Кнопка. #C8643A из ТЗ даёт контраст ~3,7:1, поэтому фон затемнён до #B4532A (~4,7:1) */
-  --btn-bg: #B4532A;
-  --btn-bg-hover: #94421F;
+  /* Производные оттенки тех же цветов */
+  --paper-2: #FBF7F1;          /* карточки на светлом */
+  --paper-3: #EFE4D6;          /* перебивки на светлом */
+  --muted: #5C4838;            /* вторичный текст на светлом, контраст ~7:1 */
+  --t-text: #9A4522;           /* терракота для мелкого текста на светлом, ~5,8:1 */
+  --line: rgba(42, 30, 23, 0.14);
+  --line-strong: rgba(42, 30, 23, 0.3);
+  --line-dark: rgba(246, 238, 228, 0.14);
+
+  /* Кнопка: #C8643A из ТЗ даёт ~3,7:1, поэтому фон затемнён до #B4532A (~4,7:1) */
+  --btn: #B4532A;
+  --btn-hover: #94421F;
   --btn-text: #FFF7F0;
 
-  /* Производные оттенки тех же цветов: линии и вторичный текст на светлом */
-  --line-dark: rgba(246, 238, 228, 0.14);
-  --line-light: rgba(42, 30, 23, 0.18);
-  --muted-on-light: #5C4838;
+  --f-head: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --f-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", "Consolas", monospace;
 
-  --font-head: "Montserrat", "Segoe UI", Arial, sans-serif;
-  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Consolas", monospace;
-
-  --gap-xs: 8px;
-  --gap-s: 16px;
-  --gap-m: 24px;
-  --gap-l: 40px;
-  --gap-xl: 72px;
-  --section-pad: 72px;
-  --radius: 16px;
-  --header-h: 68px;
+  --pad: clamp(64px, 9vw, 128px);
+  --radius: 18px;
   --container: 1200px;
-  --focus: var(--honey);
-  --bg-alt: #231B16; /* чуть светлее основного фона, для чередования секций */
+  --focus: var(--ink);
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* ---------- База ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 8px);
-  -webkit-text-size-adjust: 100%;
-}
-
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg-dark);
-  color: var(--text-on-dark);
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--f-body);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
-
+@media (min-width: 900px) { body { font-size: 17px; } }
 img, svg { display: block; max-width: 100%; }
-
-h1, h2, h3 {
-  font-family: var(--font-head);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-h1 { font-size: clamp(32px, 6vw, 56px); }
-h2 { font-size: clamp(26px, 4vw, 40px); }
-h3 { font-size: 20px; font-weight: 600; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 5vw, 58px); }
+h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 p { margin: 0; }
-
 a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.dark :focus-visible, .dark:focus-visible { --focus: var(--honey); }
 
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
+.container { width: min(var(--container), 100% - 36px); margin-inline: auto; }
+@media (min-width: 900px) { .container { width: min(var(--container), 100% - 64px); } }
 
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.skip-link {
-  position: absolute;
-  left: 16px;
-  top: -80px;
-  background: var(--honey);
-  color: var(--bg-dark);
-  padding: 12px 16px;
-  border-radius: 8px;
-  z-index: 100;
-  font-weight: 500;
-}
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 200; background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: 10px; }
 .skip-link:focus { top: 12px; }
 
-@media (min-width: 900px) {
-  body { font-size: 18px; }
-  .container { padding: 0 32px; }
-  :root { --section-pad: 104px; }
+/* Тонкая техническая сетка-фон */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
 }
 
-/* ---------- Секции: общий каркас ---------- */
-.section { padding: var(--section-pad) 0; }
-.section--light {
-  background: var(--bg-light);
-  color: var(--text-on-light);
-  --focus: var(--text-on-light);
+/* ---------- Секции и подписи ---------- */
+.sec { position: relative; padding: var(--pad) 0; }
+.sec--alt { background: var(--paper-3); }
+.dark { background: var(--dark); color: var(--on-dark); --line: var(--line-dark); }
+.sec-head { max-width: 820px; margin-bottom: clamp(36px, 5vw, 72px); }
+.sec-head p { margin-top: 18px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); max-width: 640px; }
+.dark .sec-head p { color: var(--muted-dark); }
+
+/* Номерная подпись: «01 — Как работает ——» */
+.label {
+  display: flex; align-items: center; gap: 12px;
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--t-text);
+  margin-bottom: 22px;
 }
-.section__head { max-width: 760px; margin-bottom: var(--gap-l); }
-.section__head p { margin-top: var(--gap-s); color: var(--muted-on-dark); }
-.section--light .section__head p { color: var(--muted-on-light); }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--terracotta-2);
-  margin-bottom: var(--gap-s);
-}
-.section--light .eyebrow { color: var(--terracotta-1); }
+.label b { font-weight: 500; color: var(--ink); opacity: .55; }
+.label::after { content: ""; width: 56px; height: 1px; background: currentColor; opacity: .5; }
+.dark .label { color: var(--t2); }
+.dark .label b { color: var(--on-dark); }
 
 /* ---------- Кнопки ---------- */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 12px;
-  border: 2px solid transparent;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color .2s, border-color .2s, color .2s;
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 14px 26px;
+  border: 0; cursor: pointer; text-decoration: none;
+  font: 600 15px/1.2 var(--f-body); letter-spacing: .01em;
+  background: var(--btn); color: var(--btn-text);
+  border-radius: 999px;
+  transition: background-color .25s, color .25s, box-shadow .25s;
 }
-.btn--primary { background: var(--btn-bg); color: var(--btn-text); }
-.btn--primary:hover { background: var(--btn-bg-hover); }
-.btn--ghost { border-color: rgba(246, 238, 228, 0.4); color: var(--text-on-dark); background: transparent; }
-.btn--ghost:hover { border-color: var(--honey); color: var(--honey); }
-.btn--small { min-height: 44px; padding: 10px 18px; font-size: 15px; }
-.btn[disabled] { opacity: .85; cursor: progress; }
+.btn::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 247, 240, .35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .8s var(--ease);
+}
+.btn:hover { background: var(--btn-hover); }
+.btn:hover::before { transform: translateX(120%); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--paper); }
+.dark .btn--ghost { color: var(--on-dark); box-shadow: inset 0 0 0 1.5px rgba(246, 238, 228, .5); }
+.dark .btn--ghost:hover { background: var(--on-dark); color: var(--dark); }
+.btn[disabled] { cursor: progress; opacity: .9; }
+.btn .mark { width: 22px; height: 22px; }
 
-/* ---------- Шапка ---------- */
-.header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
-  height: var(--header-h);
-  background: var(--bg-dark);
-  border-bottom: 1px solid var(--line-dark);
+/* ---------- Шапка: стеклянная «таблетка» ---------- */
+.header { position: fixed; top: 12px; left: 0; right: 0; z-index: 60; }
+.header__bar {
+  width: min(1180px, 100% - 24px); margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 999px;
+  background: rgba(251, 247, 241, .72);
+  border: 1px solid rgba(42, 30, 23, .1);
+  box-shadow: 0 10px 34px rgba(42, 30, 23, .08), inset 0 1px 0 rgba(255, 255, 255, .6);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  transition: background-color .3s;
 }
-.header__inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-s);
-}
+.header.scrolled .header__bar { background: rgba(251, 247, 241, .92); }
 .header__logo { display: inline-flex; align-items: center; min-height: 44px; }
-.header__logo img { height: 34px; width: auto; }
-
-.nav { display: none; }
+.header__logo img { height: 30px; width: auto; }
 .nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .nav__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--muted-on-dark);
-  border-radius: 8px;
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted);
 }
-.nav__link:hover { color: var(--text-on-dark); }
-
-.header__cta { display: none; }
-
+.nav__link::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 10px; height: 1px; background: var(--t1); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.nav__link:hover { color: var(--ink); }
+.nav__link:hover::after { transform: scaleX(1); }
+.header__cta { min-height: 44px; padding: 10px 20px; font-size: 14px; }
+.nav__cta { display: none; }
 .burger {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid var(--line-dark);
-  border-radius: 10px;
-  cursor: pointer;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  background: var(--ink); border: 0; cursor: pointer;
 }
-.burger span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--text-on-dark);
-  transition: transform .25s, opacity .25s;
-}
-.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger span { width: 18px; height: 2px; background: var(--paper); transition: transform .25s, opacity .25s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* Мобильное меню */
-@media (max-width: 899px) {
+@media (max-width: 959px) {
+  .burger { display: inline-flex; }
+  .header__cta { display: none; }
   .nav {
-    display: block;
-    position: absolute;
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    background: var(--bg-dark);
-    border-bottom: 1px solid var(--line-dark);
-    padding: 8px 20px 20px;
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
+    position: absolute; top: calc(100% + 10px); left: 12px; right: 12px;
+    background: rgba(251, 247, 241, .97); border: 1px solid var(--line); border-radius: 22px;
+    padding: 10px 18px 18px; box-shadow: 0 20px 50px rgba(42, 30, 23, .14);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity .2s, transform .2s, visibility .2s;
   }
   .nav.is-open { visibility: visible; opacity: 1; transform: none; }
   .nav__list { flex-direction: column; gap: 0; }
-  .nav__link { width: 100%; padding: 0 4px; font-size: 17px; border-bottom: 1px solid var(--line-dark); border-radius: 0; }
-  .nav__cta { margin-top: 16px; width: 100%; }
-}
-@media (min-width: 900px) {
-  .burger { display: none; }
-  .nav { display: block; }
-  .nav__cta { display: none; }
-  .header__cta { display: inline-flex; }
+  .nav__link { width: 100%; padding: 0 4px; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .nav__link::after { display: none; }
+  .nav__cta { display: flex; width: 100%; margin-top: 14px; }
 }
 
-main { padding-top: var(--header-h); }
-
-/* ---------- Знак «ось + кольцо + точка» и его состояния ---------- */
+/* ---------- Знак «ось + кольцо + точка» ---------- */
 .mark { width: 100%; height: auto; overflow: visible; }
 .mark__ring-g { transform-box: view-box; transform-origin: 50% 50%; }
 .mark__axis, .mark__dot { transform-box: fill-box; transform-origin: center; }
-
-/* Состояния без анимации сборки */
+.mark__ring, .mark__dot { transition: opacity .5s ease; }
+.mark--light .mark__axis { fill: var(--ink); }
 .mark--axis .mark__ring, .mark--axis .mark__dot,
 .mark--work .mark__dot, .mark--ring .mark__dot { opacity: 0; }
-.mark--axis .mark__ring { opacity: 0; }
-
-/* Собирается при загрузке: ось → кольцо → точка */
 .mark--build .mark__axis { animation: axisIn .45s ease-out both; }
 .mark--build .mark__ring { animation: ringDraw .85s ease-in-out .35s both; }
-.mark--build .mark__dot {
-  animation: dotPop .5s cubic-bezier(.3, 1.6, .5, 1) 1.1s both,
-             dotBreathe 7s ease-in-out 2.4s infinite;
-}
-
-/* «Агент работает»: кольцо вращается без точки */
+.mark--build .mark__dot { animation: dotPop .5s cubic-bezier(.3, 1.6, .5, 1) 1.1s both, dotBreathe 7s ease-in-out 2.4s infinite; }
 .mark--work .mark__ring-g { animation: spin 5s linear infinite; }
 .mark--spin-fast .mark__ring-g { animation-duration: 1.6s; }
-
-/* Знак, который играет, когда его увидели (шаг 3, «Готово») */
 .js .mark--onview:not(.play) .mark__dot { opacity: 0; }
-.mark--onview.play .mark__dot { animation: dotPop .5s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
-
+.mark--onview.play .mark__dot { opacity: 1; animation: dotPop .5s cubic-bezier(.3, 1.6, .5, 1) .1s both, dotBreathe 7s ease-in-out 1.6s infinite; }
 @keyframes axisIn { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
 @keyframes ringDraw { from { stroke-dasharray: 0 169.6; opacity: 0; } 5% { opacity: 1; } to { stroke-dasharray: 134.7 34.9; opacity: 1; } }
-@keyframes dotPop {
-  0%   { transform: translateX(-12px) scale(0); opacity: 0; }
-  60%  { transform: translateX(2px) scale(1.3); opacity: 1; }
-  100% { transform: none; opacity: 1; }
-}
+@keyframes dotPop { 0% { transform: translateX(-12px) scale(0); opacity: 0; } 60% { transform: translateX(2px) scale(1.3); opacity: 1; } 100% { transform: none; opacity: 1; } }
 @keyframes dotBreathe { 0%, 90%, 100% { transform: scale(1); } 95% { transform: scale(1.22); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Маленький знак внутри кнопки */
-.btn .mark { width: 22px; height: 22px; }
+/* ---------- 4.2. Первый экран: студия, главы на прокрутке ---------- */
+.hero { position: relative; background: var(--paper); }
+.hero__pin { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: center; padding: 110px 0 70px; }
+.js .hero--pin { height: 280vh; }
+.js .hero--pin .hero__pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 50%, #000 30%, transparent 80%);
+          mask-image: radial-gradient(ellipse 80% 70% at 60% 50%, #000 30%, transparent 80%); }
+.hero__word {
+  position: absolute; z-index: 0; left: 50%; top: 50%; translate: -50% -50%;
+  font: 700 clamp(140px, 34vw, 560px)/.8 var(--f-head); letter-spacing: -0.04em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(42, 30, 23, .06);
+  pointer-events: none; user-select: none;
+}
+.hero__grid { position: relative; z-index: 2; display: grid; gap: 28px; align-items: center; }
+.hero__kicker { font: 500 12px/1.4 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--t-text); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.hero__kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--honey); box-shadow: 0 0 0 2px var(--ink); }
+.hero h1 { font-size: clamp(36px, 5.4vw, 76px); line-height: 1; letter-spacing: -0.035em; }
+.hero h1 .accent { color: var(--t1); white-space: nowrap; }
+.hero__lead { margin-top: 22px; max-width: 560px; color: var(--muted); font-size: clamp(16px, 1.5vw, 19px); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-/* ---------- Первый экран ---------- */
-.hero { padding: 48px 0 var(--section-pad); }
-.hero__grid { display: grid; gap: var(--gap-l); align-items: center; }
-.hero__text .lead { margin-top: var(--gap-m); color: var(--muted-on-dark); max-width: 620px; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--gap-l); }
-.hero__visual { display: flex; flex-direction: column; align-items: center; gap: var(--gap-m); }
-.hero__mark { width: min(62vw, 300px); }
-.hero__visual .notice { width: 100%; max-width: 360px; }
+/* Главы: 01 Задача · 02 Цикл · 03 Факт */
+.chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; list-style: none; padding: 0; }
+.chapters button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-strong); color: var(--ink);
+  font: 600 12px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.chapters button b { font: 500 11px var(--f-mono); opacity: .6; }
+.chapters button:hover { border-color: var(--t1); }
+.chapters button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* Сцена справа: знак, кольца-орбиты, статус */
+.stage { position: relative; display: grid; place-items: center; min-height: 260px; }
+.stage__orbit { position: absolute; border-radius: 50%; border: 1px dashed rgba(42, 30, 23, .22); pointer-events: none; }
+.stage__orbit--1 { width: 82%; aspect-ratio: 1; }
+.stage__orbit--2 { width: 112%; aspect-ratio: 1; border-style: solid; border-color: rgba(180, 83, 42, .18); }
+.js .stage__orbit--1 { animation: spin 60s linear infinite; }
+.stage__mark { position: relative; width: min(56vw, 320px); filter: drop-shadow(0 26px 40px rgba(180, 83, 42, .25)); }
+.stage__status {
+  position: absolute; left: 50%; bottom: -8px; translate: -50% 0;
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--paper-2); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(42, 30, 23, .08);
+  font: 500 12px/1 var(--f-mono); color: var(--ink);
+}
+.stage__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--t2); }
+.stage__status[data-state="work"] i { animation: blink 1.2s ease-in-out infinite; }
+.stage__status[data-state="done"] i { background: var(--honey); box-shadow: 0 0 0 2px var(--ink); }
+@keyframes blink { 50% { opacity: .2; } }
+.stage__note { position: absolute; right: -4%; top: 8%; width: 270px; opacity: 0; transform: translateY(12px) scale(.97); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none; }
+.stage.done .stage__note { opacity: 1; transform: none; }
+
+/* Подпись главы */
+.chapter-text { margin-top: 18px; min-height: 3.2em; font: 500 15px/1.5 var(--f-mono); color: var(--muted); max-width: 520px; transition: opacity .25s, transform .25s; }
+.chapter-text.swap { opacity: 0; transform: translateY(6px); }
+.hero__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3; background: var(--line); }
+.hero__progress i { display: block; height: 100%; background: var(--t1); transform-origin: 0 50%; transform: scaleX(0); }
 
 @media (min-width: 900px) {
-  .hero { padding: 88px 0 var(--section-pad); }
-  .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--gap-xl); }
-  .hero__mark { width: min(100%, 340px); }
+  .hero__grid { grid-template-columns: 1.3fr .7fr; gap: 40px; }
+  .stage { min-height: 480px; }
+  .stage__mark { width: min(100%, 340px); }
 }
 
-/* ---------- Как работает ---------- */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-m); position: relative; }
+/* ---------- Полоса подхода ---------- */
+.strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.strip__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.strip__list li { padding: 26px 16px; border-left: 1px solid var(--line); display: grid; gap: 6px; }
+.strip__list li:nth-child(odd) { border-left: 0; padding-left: 0; }
+.strip__list li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.strip__list strong { font: 700 clamp(18px, 2.2vw, 26px)/1.1 var(--f-head); letter-spacing: -0.01em; }
+.strip__list span { font: 500 12px/1.4 var(--f-mono); color: var(--muted); letter-spacing: .04em; }
+@media (min-width: 800px) {
+  .strip__list { grid-template-columns: repeat(4, 1fr); }
+  .strip__list li { padding: 40px 28px; border-bottom: 0 !important; }
+  .strip__list li:nth-child(odd) { border-left: 1px solid var(--line); padding-left: 28px; }
+  .strip__list li:first-child { border-left: 0; padding-left: 0; }
+}
+
+/* ---------- 4.3. Как работает: три шага ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
 .step {
-  position: relative;
-  background: var(--card-dark);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius);
-  padding: 28px;
+  position: relative; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; display: grid; grid-template-columns: 72px 1fr; gap: 6px 18px; align-items: start;
+  transition: border-color .3s, transform .4s var(--ease);
 }
-.step__mark { width: 72px; margin-bottom: var(--gap-m); }
-.step__num {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 13px;
-  color: var(--honey);
-  letter-spacing: .08em;
-  margin-bottom: 6px;
-}
-.step h3 { margin-bottom: 10px; }
-.step p { color: var(--muted-on-dark); font-size: 16px; }
-.step__status {
-  display: inline-block;
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 12px;
-  color: var(--honey);
-}
-/* Тонкая линия, соединяющая карточки */
-@media (max-width: 899px) {
-  .step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 63px;
-    bottom: -24px;
-    width: 1px;
-    height: 24px;
-    background: var(--terracotta-1);
-  }
-}
+.step:hover { border-color: var(--t1); transform: translateY(-3px); }
+.step__mark { grid-row: 1 / span 3; width: 72px; padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+.step__num { font: 500 12px var(--f-mono); color: var(--t-text); letter-spacing: .14em; }
+.step h3 { font-size: 22px; }
+.step p { color: var(--muted); font-size: 15.5px; grid-column: 2; }
+.step__status { grid-column: 2; justify-self: start; margin-top: 8px; font: 500 11px/1 var(--f-mono); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong); }
 @media (min-width: 900px) {
-  .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; }
-  .step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 64px;
-    right: -48px;
-    width: 48px;
-    height: 1px;
-    background: var(--terracotta-1);
-  }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); }
+  .step { display: block; border: 0; border-radius: 0; padding: 36px 32px 40px; background: transparent; }
+  .step + .step { border-left: 1px solid var(--line); }
+  .step:hover { transform: none; background: var(--paper); }
+  .step__mark { width: 96px; margin-bottom: 28px; }
+  .step__num { display: block; margin-bottom: 10px; }
+  .step h3 { margin-bottom: 10px; font-size: 26px; }
+  .step__status { display: inline-block; margin-top: 16px; }
 }
 
-/* ---------- Задачи ---------- */
-.grid-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-s); }
-.task {
-  background: var(--card-dark);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius);
-  padding: 28px;
-  height: 100%;
+/* ---------- Один день агента: консоль ---------- */
+.console { background: var(--dark); color: var(--on-dark); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(42, 30, 23, .18); }
+.console__bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line-dark); font: 500 12px var(--f-mono); color: var(--muted-dark); }
+.console__bar i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(246, 238, 228, .35); }
+.console__bar span { margin-left: 8px; }
+.console__bar em { margin-left: auto; font-style: normal; color: var(--honey); display: inline-flex; align-items: center; gap: 8px; }
+.console__bar em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--honey); animation: blink 1.6s ease-in-out infinite; }
+.day { list-style: none; margin: 0; padding: 6px 0; }
+.day__item { display: grid; grid-template-columns: 52px 14px 1fr; gap: 4px 14px; align-items: start; padding: 16px 18px; border-bottom: 1px dashed var(--line-dark); }
+.day__item:last-child { border-bottom: 0; }
+.day__time { font: 500 13px var(--f-mono); color: var(--muted-dark); padding-top: 2px; }
+.day__dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; }
+.day__dot--ok { background: var(--honey); }
+.day__dot--need { border: 2px solid var(--on-dark); }
+.day__item h3 { font-size: 16px; margin-bottom: 2px; }
+.day__item p { color: var(--muted-dark); font-size: 14.5px; }
+.day__tag { grid-column: 3; justify-self: start; margin-top: 6px; font: 500 11px var(--f-mono); color: var(--honey); border: 1px solid rgba(232, 176, 74, .5); border-radius: 999px; padding: 3px 9px; }
+.day__tag--need { color: var(--on-dark); border-color: rgba(246, 238, 228, .4); }
+.js .day__item { opacity: 0; transform: translateX(-10px); }
+.js .console.in .day__item { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; transition-delay: calc(var(--i, 0) * 260ms + 200ms); }
+.console__note { margin-top: 14px; font: 500 12px var(--f-mono); color: var(--muted); }
+@media (min-width: 800px) {
+  .day__item { grid-template-columns: 70px 14px 1fr auto; padding: 22px 30px; align-items: center; }
+  .day__time, .day__dot { margin-top: 0; padding-top: 0; }
+  .day__tag { grid-column: auto; margin-top: 0; }
+  .day__item h3 { font-size: 17px; }
 }
-.task__icon { width: 44px; height: 44px; color: var(--terracotta-2); margin-bottom: 18px; }
-.task h3 { margin-bottom: 8px; }
-.task p { color: var(--muted-on-dark); font-size: 16px; }
-.task--own {
-  display: block;
-  text-decoration: none;
-  border: 2px solid var(--terracotta-1);
-  transition: background-color .2s;
-}
-.task--own:hover { background: #33271F; }
-.task--own .task__more { display: inline-block; margin-top: 14px; font-weight: 500; color: var(--honey); }
-@media (min-width: 640px) { .grid-tasks { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .grid-tasks { grid-template-columns: repeat(3, 1fr); gap: var(--gap-m); } }
 
-/* ---------- Пример уведомления ---------- */
-.fact-grid { display: grid; gap: var(--gap-l); align-items: center; }
-.notice {
-  background: var(--card-dark);
-  border: 1px solid var(--line-dark);
-  border-radius: 20px;
-  padding: 20px;
-  max-width: 480px;
-  width: 100%;
+/* ---------- 4.4. Задачи: строки с номерами ---------- */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.row {
+  position: relative; display: grid; grid-template-columns: 40px 1fr 44px; gap: 6px 14px; align-items: center;
+  padding: 22px 0; border-bottom: 1px solid var(--line-strong); text-decoration: none;
+  transition: padding .5s var(--ease), background-color .3s;
 }
+.row::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--t1); transition: width .7s var(--ease); }
+.row:hover::before { width: 100%; }
+.row__n { font: 500 13px var(--f-mono); color: var(--t-text); align-self: start; padding-top: 6px; }
+.row__icon { display: none; }
+.row h3 { font-size: clamp(20px, 2.6vw, 34px); letter-spacing: -0.02em; }
+.row p { grid-column: 2; color: var(--muted); font-size: 15.5px; }
+.row__arr { grid-column: 3; grid-row: 1; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; transition: background-color .4s, border-color .4s, color .4s, transform .4s var(--ease); }
+.row__arr svg { width: 16px; height: 16px; }
+.row:hover .row__arr { background: var(--t1); border-color: var(--t1); color: var(--btn-text); transform: rotate(45deg); }
+.row--own h3 { color: var(--t1); }
+.row--own .row__arr { background: var(--t1); border-color: var(--t1); color: var(--btn-text); }
+@media (min-width: 900px) {
+  .row { grid-template-columns: 70px 56px 1fr 1.1fr 50px; gap: 24px; padding: 30px 0; }
+  .row:hover { padding-left: 16px; }
+  .row__icon { display: block; width: 44px; height: 44px; color: var(--t1); }
+  .row p { grid-column: auto; }
+  .row__arr { grid-column: auto; grid-row: auto; justify-self: end; }
+}
+
+/* ---------- 4.5. Как выглядит факт (тёмная) ---------- */
+.fact-grid { display: grid; gap: 36px; align-items: center; }
+.notice { background: var(--dark-card); color: var(--on-dark); border: 1px solid var(--line-dark); border-radius: 20px; padding: 18px; width: 100%; max-width: 460px; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
 .notice__head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line-dark); }
-.notice__icon { width: 36px; height: 36px; border-radius: 10px; }
-.notice__name { font-family: var(--font-head); font-weight: 600; font-size: 16px; }
-.notice__time { margin-left: auto; font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--muted-on-dark); }
-.notice__list { list-style: none; margin: 0; padding: 14px 0 2px; display: grid; gap: 10px; }
-.notice__row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 16px;
-  line-height: 1.45;
-  background: rgba(246, 238, 228, 0.05);
-  border-radius: 12px;
-  padding: 12px 14px;
-}
-.notice__dot {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin-top: 5px;
-  border-radius: 50%;
-}
+.notice__icon { width: 34px; height: 34px; border-radius: 10px; }
+.notice__name { font: 600 15px var(--f-head); }
+.notice__time { margin-left: auto; font: 500 12px var(--f-mono); color: var(--muted-dark); }
+.notice__list { list-style: none; margin: 0; padding: 12px 0 0; display: grid; gap: 8px; }
+.notice__row { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.45; background: rgba(246, 238, 228, .05); border-radius: 12px; padding: 11px 13px; }
+.notice__dot { flex: none; width: 13px; height: 13px; margin-top: 4px; border-radius: 50%; }
 .notice__dot--ok { background: var(--honey); }
-.notice__dot--need { border: 2px solid var(--text-on-dark); }
+.notice__dot--need { border: 2px solid var(--on-dark); }
 .notice--sm { padding: 14px; border-radius: 16px; }
-.notice--sm .notice__row { font-size: 14px; padding: 9px 12px; }
-.notice--sm .notice__list { gap: 8px; }
-.notice--sm .notice__icon { width: 30px; height: 30px; }
-.caption {
-  margin-top: var(--gap-s);
-  max-width: 480px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted-on-dark);
-}
-/* Строки появляются по очереди */
-.js .notice .notice__row { opacity: 0; transform: translateY(8px); }
-.js .notice.in .notice__row {
-  opacity: 1;
-  transform: none;
-  transition: opacity .5s ease, transform .5s ease;
-  transition-delay: calc(var(--i, 0) * 450ms + 250ms);
-}
-@media (min-width: 900px) { .fact-grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--gap-xl); } }
+.notice--sm .notice__row { font-size: 13px; padding: 8px 10px; }
+.notice--sm .notice__icon { width: 28px; height: 28px; }
+.js [data-notice] .notice__row { opacity: 0; transform: translateY(8px); }
+.js [data-notice].in .notice__row { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; transition-delay: calc(var(--i, 0) * 420ms + 200ms); }
+.caption { margin-top: 16px; font: 500 12.5px/1.5 var(--f-mono); color: var(--muted-dark); max-width: 460px; }
+@media (min-width: 900px) { .fact-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
 
-/* ---------- Для кого ---------- */
-.grid-audience { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-s); }
-.tile {
-  background: var(--card-dark);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius);
-  padding: 28px;
-  height: 100%;
-}
-.tile h3 { margin-bottom: 8px; }
-.tile p { color: var(--muted-on-dark); font-size: 16px; }
-@media (min-width: 600px) { .grid-audience { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .grid-audience { grid-template-columns: repeat(4, 1fr); gap: var(--gap-m); } }
+/* ---------- 4.6. Для кого ---------- */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tile { height: 100%; padding: 26px; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .3s, transform .4s var(--ease); }
+.tile:hover { border-color: var(--t1); transform: translateY(-3px); }
+.tile__n { display: block; font: 500 12px var(--f-mono); color: var(--t-text); margin-bottom: 36px; }
+.tile h3 { font-size: 21px; margin-bottom: 8px; }
+.tile p { color: var(--muted); font-size: 15.5px; }
+@media (min-width: 600px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .tiles { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
 
-/* ---------- Данные остаются у вас (светлая) ---------- */
-.security__text { max-width: 760px; font-size: 18px; }
-.points { list-style: none; margin: var(--gap-l) 0 0; padding: 0; display: grid; gap: var(--gap-s); }
-.point {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  border: 1px solid var(--line-light);
-  border-radius: var(--radius);
-  padding: 22px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-.point__dot { flex: none; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; background: var(--honey); box-shadow: 0 0 0 2px var(--text-on-light); }
-@media (min-width: 900px) { .points { grid-template-columns: repeat(3, 1fr); gap: var(--gap-m); } }
+/* ---------- 4.7. Данные остаются у вас ---------- */
+.secure { display: grid; gap: 36px; }
+.secure__text { font: 600 clamp(20px, 2.4vw, 30px)/1.35 var(--f-head); letter-spacing: -0.015em; max-width: 760px; }
+.points { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.point { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line-strong); font-weight: 500; font-size: 17px; }
+.point i { font: 500 13px var(--f-mono); font-style: normal; color: var(--t-text); padding-top: 3px; }
+@media (min-width: 900px) { .secure { grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: end; } }
 
-/* ---------- Как начать ---------- */
-.start-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-m); counter-reset: start; }
-.start-step {
-  border: 1px solid var(--line-dark);
-  background: var(--card-dark);
-  border-radius: var(--radius);
-  padding: 28px;
-}
-.start-step__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid var(--terracotta-2);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  color: var(--text-on-dark);
-  margin-bottom: 18px;
-}
-.start-step h3 { margin-bottom: 8px; }
-.start-step p { color: var(--muted-on-dark); font-size: 16px; }
-@media (min-width: 900px) { .start-steps { grid-template-columns: repeat(3, 1fr); } }
+/* ---------- 4.8. Как начать ---------- */
+.start { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+.start li { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); }
+.start__n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 500 15px var(--f-mono); margin-bottom: 22px; }
+.start h3 { font-size: 22px; margin-bottom: 8px; }
+.start p { color: var(--muted); font-size: 15.5px; }
+@media (min-width: 900px) { .start { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 
-/* ---------- Ещё умеем (скромнее основных) ---------- */
-.more { padding: 56px 0; border-top: 1px solid var(--line-dark); }
-.more h2 { font-size: clamp(22px, 3vw, 28px); margin-bottom: var(--gap-m); }
-.grid-more { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.more-card { border: 1px solid var(--line-dark); border-radius: 12px; padding: 18px 20px; }
-.more-card h3 { font-size: 17px; margin-bottom: 4px; }
-.more-card p { font-size: 15px; color: var(--muted-on-dark); }
-@media (min-width: 800px) { .grid-more { grid-template-columns: repeat(3, 1fr); } }
+/* ---------- Частые вопросы ---------- */
+.faq { display: grid; gap: 28px; }
+.faq__list { border-top: 1px solid var(--line-strong); }
+.faq details { border-bottom: 1px solid var(--line-strong); }
+.faq summary { list-style: none; cursor: pointer; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font: 600 clamp(17px, 1.6vw, 20px)/1.3 var(--f-head); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font: 400 20px var(--f-mono); color: var(--t1); transition: transform .3s var(--ease), background-color .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--t1); color: var(--btn-text); border-color: var(--t1); }
+.faq details p { padding: 0 0 20px; color: var(--muted); max-width: 680px; }
+@media (min-width: 900px) { .faq { grid-template-columns: .8fr 1.2fr; gap: 80px; } }
 
-/* ---------- О создателе ---------- */
-.creator { display: grid; gap: var(--gap-l); align-items: center; }
-.photo {
-  aspect-ratio: 1 / 1;
-  max-width: 280px;
-  width: 100%;
-  border-radius: var(--radius);
-  background: #4A4540;
-  color: #E7E2DC;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 16px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 14px;
-}
-.creator__text p { margin-top: var(--gap-s); }
-.creator__text p.muted { color: var(--muted-on-dark); }
-.creator__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--gap-s); color: var(--honey); font-weight: 500; }
-@media (min-width: 800px) { .creator { grid-template-columns: 280px 1fr; gap: var(--gap-xl); } }
+/* ---------- 4.9. Ещё умеем (скромнее) ---------- */
+.more { padding: 56px 0; border-top: 1px solid var(--line); }
+.more h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 24px; }
+.more__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.more__list li { padding: 18px 20px; border: 1px dashed var(--line-strong); border-radius: 12px; }
+.more__list h3 { font-size: 17px; margin-bottom: 2px; }
+.more__list p { font-size: 15px; color: var(--muted); }
+@media (min-width: 800px) { .more__list { grid-template-columns: repeat(3, 1fr); } }
 
-/* ---------- Заявка ---------- */
-.request { background: var(--card-dark); border-top: 1px solid var(--line-dark); }
-.request__grid { display: grid; gap: var(--gap-l); align-items: start; }
-.form { display: grid; gap: 20px; }
-.field { display: grid; gap: 8px; }
-.field label { font-weight: 500; font-size: 16px; }
+/* ---------- 4.10. О создателе ---------- */
+.creator { display: grid; gap: 32px; align-items: center; }
+.photo { aspect-ratio: 4 / 5; width: 100%; max-width: 300px; border-radius: var(--radius); background: #8E8A86; color: #F4F2EF; display: grid; place-items: center; padding: 16px; text-align: center; font: 500 13px var(--f-mono); }
+.creator h2 { font-size: clamp(24px, 3.4vw, 40px); }
+.creator p { margin-top: 16px; font-size: clamp(17px, 1.6vw, 20px); max-width: 620px; }
+.creator .muted { color: var(--muted); font-size: 16px; }
+.creator__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: var(--t-text); font-weight: 600; }
+@media (min-width: 800px) { .creator { grid-template-columns: 300px 1fr; gap: 80px; } }
+
+/* ---------- 4.11. Заявка (тёмная) ---------- */
+.request__grid { display: grid; gap: 36px; align-items: start; }
+.request h2 { font-size: clamp(30px, 4.6vw, 56px); }
+.request__sub { margin-top: 16px; color: var(--muted-dark); font-size: 18px; }
+.request__alt { margin-top: 28px; color: var(--muted-dark); }
+.request__alt a { color: var(--honey); font-weight: 600; }
+.form { display: grid; gap: 22px; }
+.field { display: grid; gap: 6px; }
+.field label { font: 500 12px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-dark); }
 .field input, .field select, .field textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  background: var(--bg-dark);
-  color: var(--text-on-dark);
-  border: 1px solid rgba(246, 238, 228, 0.35);
-  border-radius: 10px;
-  font-family: var(--font-body);
-  font-size: 16px;
+  width: 100%; min-height: 48px; padding: 12px 0; background: transparent; color: var(--on-dark);
+  border: 0; border-bottom: 1px solid rgba(246, 238, 228, .35); border-radius: 0;
+  font: 400 17px var(--f-body); transition: border-color .3s;
 }
-.field textarea { min-height: 120px; resize: vertical; }
-.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
-.field [aria-invalid="true"] { border-color: var(--honey); border-width: 2px; }
-.field__error { color: var(--honey); font-size: 14px; min-height: 0; }
+.field select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--on-dark) 50%), linear-gradient(135deg, var(--on-dark) 50%, transparent 50%); background-position: calc(100% - 12px) 22px, calc(100% - 6px) 22px; background-size: 6px 6px; background-repeat: no-repeat; }
+.field select option { color: var(--ink); }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom: 2px solid var(--honey); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--honey); outline-offset: 4px; }
+.field [aria-invalid="true"] { border-bottom: 2px solid var(--honey); }
+.field__error { color: var(--honey); font-size: 14px; }
 .field__error:empty { display: none; }
 .consent { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
-.consent input { width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--terracotta-2); }
-.consent label { font-size: 15px; color: var(--muted-on-dark); padding: 8px 0; min-height: 44px; }
-.consent label a { color: var(--text-on-dark); }
+.consent input { width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--t2); }
+.consent label { padding: 8px 0; min-height: 44px; color: var(--muted-dark); font-size: 15px; }
+.consent label a { color: var(--on-dark); }
 .consent .field__error { grid-column: 2; }
-.form__alt { margin-top: var(--gap-m); color: var(--muted-on-dark); font-size: 16px; }
-.form__alt a { color: var(--honey); font-weight: 500; }
-.done { text-align: center; padding: 32px 8px; }
-.done .mark { width: 120px; margin: 0 auto var(--gap-m); }
+.form .btn { justify-self: start; }
+.done { text-align: center; padding: 30px 8px; }
+.done .mark { width: 120px; margin: 0 auto 24px; }
 .done h3 { font-size: 26px; }
-.done p { margin-top: 10px; color: var(--muted-on-dark); }
-@media (min-width: 900px) { .request__grid { grid-template-columns: 0.8fr 1.2fr; gap: var(--gap-xl); } }
+.done p { margin-top: 8px; color: var(--muted-dark); }
+@media (min-width: 900px) { .request__grid { grid-template-columns: .9fr 1.1fr; gap: 90px; } }
 
-/* ---------- Подвал ---------- */
+/* ---------- 4.12. Подвал ---------- */
 .footer { padding: 56px 0 32px; border-top: 1px solid var(--line-dark); }
-.footer__grid { display: grid; gap: var(--gap-l); }
-.footer__logo img { height: 34px; width: auto; }
-.footer__slogan { margin-top: 14px; color: var(--muted-on-dark); font-size: 16px; }
-.footer h2 { font-size: 15px; font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-on-dark); margin-bottom: 12px; }
-.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 16px; }
-.footer li { min-height: 28px; }
-.footer a { text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; }
+.footer__grid { display: grid; gap: 32px; }
+.footer__logo img { height: 32px; width: auto; }
+.footer__slogan { margin-top: 14px; color: var(--muted-dark); }
+.footer h2 { font: 500 12px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 12px; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.footer a { text-decoration: none; }
 .footer a:hover { color: var(--honey); }
-.footer__bottom {
-  margin-top: var(--gap-l);
-  padding-top: var(--gap-m);
-  border-top: 1px solid var(--line-dark);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  justify-content: space-between;
-  font-size: 14px;
-  color: var(--muted-on-dark);
-}
-.footer__bottom a { text-decoration: underline; min-height: 44px; }
-@media (min-width: 800px) { .footer__grid { grid-template-columns: 1.3fr 1fr 1fr; gap: var(--gap-xl); } }
+.footer__bottom { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-dark); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--muted-dark); font-size: 14px; }
+.footer__bottom a { text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 800px) { .footer__grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 60px; } }
 
 /* ---------- Страница privacy ---------- */
-.doc { padding: 56px 0 var(--section-pad); max-width: 800px; }
-.doc h1 { font-size: clamp(28px, 5vw, 44px); margin-bottom: var(--gap-m); }
-.doc h2 { font-size: 22px; margin: var(--gap-l) 0 10px; }
-.doc p { color: var(--muted-on-dark); }
-.doc .stub {
-  display: inline-block;
-  margin: var(--gap-s) 0 0;
-  padding: 12px 16px;
-  border: 1px dashed var(--honey);
-  border-radius: 10px;
-  color: var(--honey);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 14px;
+.doc { padding: 140px 0 var(--pad); max-width: 820px; }
+.doc h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 24px; }
+.doc h2 { font-size: 22px; margin: 40px 0 10px; }
+.doc p { color: var(--muted); }
+.doc .stub { display: inline-block; margin-top: 12px; padding: 12px 16px; border: 1px dashed var(--t1); border-radius: 10px; color: var(--t-text); font: 500 14px var(--f-mono); }
+.doc .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 20px; color: var(--t-text); font-weight: 600; }
+
+/* ---------- Нижняя панель на телефоне ---------- */
+.mbar { display: none; }
+@media (max-width: 899px) {
+  .mbar {
+    display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(251, 247, 241, .9); border-top: 1px solid var(--line);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: transform .45s var(--ease);
+  }
+  .mbar.off { transform: translateY(110%); }
+  .mbar .btn { flex: 1; min-height: 48px; padding: 10px; font-size: 14px; }
+  .footer { padding-bottom: 100px; }
 }
-.doc .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--gap-m); color: var(--honey); font-weight: 500; }
 
-/* ---------- Появление секций при прокрутке ---------- */
-.js .reveal { opacity: 0; transform: translateY(14px); }
-.js .reveal.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+/* ---------- Появление при прокрутке ---------- */
+.js .reveal { opacity: 0; transform: translateY(16px); }
+.js .reveal.in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
 
-/* ---------- Уменьшение движения: всё отключено, знак сразу в финале ---------- */
+/* ---------- Телефон: первый экран компактнее ---------- */
+@media (max-width: 599px) {
+  .hero__pin { padding: 92px 0 84px; align-items: flex-start; }
+  .hero__grid { gap: 10px; }
+  .hero h1 { font-size: clamp(32px, 9.4vw, 42px); }
+  .hero__lead { font-size: 15px; margin-top: 14px; }
+  .hero__actions { display: none; }
+  .chapters { margin-top: 18px; gap: 6px; }
+  .chapters button { padding: 7px 12px; min-height: 36px; font-size: 11px; }
+  .chapter-text { font-size: 13px; margin-top: 12px; min-height: 3em; }
+  .stage { min-height: 0; padding: 18px 0 26px; }
+  .stage__mark { width: 150px; }
+  .stage__note { display: none; }
+  .hero__word { top: 70%; }
+}
+
+/* ---------- Уменьшение движения: всё в финальном виде ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal, .js .notice .notice__row { opacity: 1 !important; transform: none !important; }
+  .js .reveal, .js [data-notice] .notice__row, .js .day__item { opacity: 1 !important; transform: none !important; }
   .js .mark--onview:not(.play) .mark__dot { opacity: 1; }
   .mark--work .mark__dot { opacity: 0; }
+  .js .hero--pin { height: auto; }
+  .js .hero--pin .hero__pin { position: relative; height: auto; }
 }
-
-/* ==========================================================================
-   Оформление, второй проход: ритм секций, герой, карточки
-   ========================================================================== */
-.section--alt { background: var(--bg-alt); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
-.section__head h2 { font-size: clamp(28px, 4.4vw, 46px); }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; }
-.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--honey); }
-.accent { color: var(--terracotta-2); }
-h1 { font-size: clamp(36px, 6.4vw, 68px); line-height: 1.08; }
-.hero .lead { font-size: clamp(17px, 2vw, 20px); }
-
-/* Герой: тонкие кольца за знаком */
-.hero { position: relative; overflow: hidden; }
-.hero__visual { position: relative; padding: 24px 0; }
-.hero__visual::before, .hero__visual::after {
-  content: ""; position: absolute; left: 50%; top: 150px; border-radius: 50%;
-  border: 1px solid rgba(217, 119, 63, 0.28); transform: translate(-50%, -50%); pointer-events: none;
-}
-.hero__visual::before { width: 340px; height: 340px; }
-.hero__visual::after { width: 520px; height: 520px; border-color: rgba(246, 238, 228, 0.07); }
-.hero__mark { position: relative; filter: drop-shadow(0 18px 40px rgba(180, 83, 42, 0.35)); }
-.hero__visual .notice { position: relative; margin-top: -8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-@media (min-width: 900px) {
-  .hero { padding: 104px 0 120px; }
-  .hero__mark { width: min(100%, 300px); }
-  .hero__visual::before { top: 170px; }
-  .hero__visual::after { top: 170px; }
-}
-
-/* Кнопки */
-.btn--primary { box-shadow: 0 8px 24px rgba(180, 83, 42, 0.35); }
-.btn--primary:hover { transform: translateY(-1px); }
-.btn { transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
-
-/* Карточки: общая подсветка при наведении */
-.step, .task, .tile, .start-step, .more-card { transition: border-color .25s, transform .25s, background-color .25s; }
-.step:hover, .task:hover, .tile:hover, .start-step:hover { border-color: rgba(217, 119, 63, 0.6); transform: translateY(-3px); }
-.section--alt .step, .section--alt .start-step { background: var(--card-dark); }
-
-/* Шаги: знак на плашке и крупный номер */
-.step { padding: 32px; overflow: hidden; }
-.step__mark { width: 84px; padding: 14px; background: var(--bg-dark); border: 1px solid var(--line-dark); border-radius: 20px; box-sizing: content-box; }
-.step__num { position: absolute; top: 24px; right: 28px; margin: 0; font-size: 44px; line-height: 1; color: rgba(246, 238, 228, 0.1); letter-spacing: 0; }
-.step h3 { font-size: 24px; }
-.step__status { padding: 4px 10px; border: 1px solid rgba(232, 176, 74, 0.5); border-radius: 999px; }
-
-/* Задачи: иконка на плашке */
-.task__icon { box-sizing: content-box; padding: 12px; width: 32px; height: 32px; background: rgba(217, 119, 63, 0.12); border-radius: 14px; }
-.task h3 { font-size: 21px; }
-.task--own { background: linear-gradient(160deg, rgba(180, 83, 42, 0.18), var(--card-dark) 60%); }
-
-/* Плитки «Для кого» */
-.tile { padding-top: 32px; position: relative; }
-.tile::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--terracotta-2); margin-bottom: 20px; }
-.tile h3 { font-size: 21px; }
-
-/* Светлая секция */
-.section--light { border-top: 0; }
-.point { background: #FFFAF3; border-color: rgba(42, 30, 23, 0.12); box-shadow: 0 10px 30px rgba(42, 30, 23, 0.06); }
-.security__text { font-size: clamp(19px, 2.2vw, 24px); font-family: var(--font-head); font-weight: 600; line-height: 1.4; }
-
-/* Шаги старта */
-.start-step { padding: 32px; }
-.start-step__num { background: rgba(217, 119, 63, 0.14); }
-
-/* Заявка */
-.request { background: var(--card-dark); }
-.request__grid > div:last-child { background: var(--bg-dark); border: 1px solid var(--line-dark); border-radius: 24px; padding: 28px; }
-@media (min-width: 900px) { .request__grid > div:last-child { padding: 40px; } }
-.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(246, 238, 228, 0.6); }
-
-/* Ещё умеем */
-.more { padding: 64px 0; }
-.more-card { background: rgba(246, 238, 228, 0.03); }
-
-@media (max-width: 899px) {
-  .hero__visual::before { top: 130px; width: 280px; height: 280px; }
-  .hero__visual::after { top: 130px; width: 400px; height: 400px; }
-  .step__mark { width: 64px; }
-}
-@media (prefers-reduced-motion: reduce) { .step:hover, .task:hover, .tile:hover, .start-step:hover, .btn--primary:hover { transform: none; } }
-
-/* Заголовки: ровные переносы */
-h1, h2 { text-wrap: balance; }
-h1 { font-size: clamp(34px, 5.6vw, 60px); }
-.accent { white-space: nowrap; }
-
-/* ==========================================================================
-   Телефон (до 600 px): компактнее отступы, карточки в строку, кнопки на всю ширину
-   ========================================================================== */
-@media (max-width: 599px) {
-  :root { --section-pad: 52px; --gap-l: 28px; }
-  .container { padding: 0 18px; }
-  .hero { padding: 32px 0 48px; }
-  .hero__actions .btn { width: 100%; }
-  .hero__mark { width: 190px; }
-  .hero__visual { padding-top: 8px; }
-  .hero__visual::before { top: 105px; width: 230px; height: 230px; }
-  .hero__visual::after { top: 105px; width: 330px; height: 330px; }
-  .section__head { margin-bottom: 24px; }
-
-  /* Шаги: знак слева, текст справа */
-  .step { display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; padding: 20px; }
-  .step__mark { grid-row: 1 / span 4; align-self: start; width: 40px; padding: 12px; margin: 0; border-radius: 16px; }
-  .step__num { top: 16px; right: 18px; font-size: 32px; }
-  .step h3 { font-size: 20px; margin-bottom: 6px; }
-  .step__status { justify-self: start; }
-  .step:not(:last-child)::after { left: 52px; bottom: -24px; }
-
-  /* Задачи и плитки: иконка слева */
-  .task { padding: 20px; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: start; }
-  .task__icon { grid-row: 1 / span 3; margin: 0; width: 24px; height: 24px; padding: 10px; }
-  .task--own .task__more { grid-column: 2; }
-  .tile, .start-step, .more-card { padding: 20px; }
-  .tile::before { margin-bottom: 14px; }
-  .point { padding: 18px; }
-  .notice { padding: 16px; }
-  .request__grid > div:last-child { padding: 20px; border-radius: 20px; }
-  .btn { min-height: 52px; }
-  form .btn { width: 100%; }
-  .footer { padding-top: 40px; }
-}
-
-
-/* ==========================================================================
-   Новые блоки: полоса фактов, один день агента, частые вопросы
-   ========================================================================== */
-.strip { padding: 0 0 var(--section-pad); }
-.strip__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.strip__list li { border-top: 2px solid var(--terracotta-1); padding-top: 14px; display: grid; gap: 4px; }
-.strip__list strong { font-family: var(--font-head); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); }
-.strip__list span { color: var(--muted-on-dark); font-size: 15px; }
-@media (min-width: 700px) { .strip__list { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
-
-.day { list-style: none; margin: 0; padding: 0; background: var(--card-dark); border: 1px solid var(--line-dark); border-radius: 24px; }
-.day__item { display: grid; grid-template-columns: auto 14px 1fr; gap: 6px 16px; align-items: start; padding: 20px; border-bottom: 1px solid var(--line-dark); }
-.day__item:last-child { border-bottom: 0; }
-.day__time { font-family: var(--font-mono); font-weight: 500; color: var(--muted-on-dark); font-size: 14px; padding-top: 3px; }
-.day__dot { width: 14px; height: 14px; border-radius: 50%; margin-top: 6px; }
-.day__dot--ok { background: var(--honey); }
-.day__dot--need { border: 2px solid var(--text-on-dark); }
-.day__item h3 { font-size: 18px; margin-bottom: 4px; }
-.day__item p { color: var(--muted-on-dark); font-size: 15px; }
-.day__tag { grid-column: 3; justify-self: start; font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--honey); border: 1px solid rgba(232,176,74,.5); border-radius: 999px; padding: 3px 10px; }
-.day__tag--need { color: var(--text-on-dark); border-color: rgba(246,238,228,.45); }
-@media (min-width: 800px) {
-  .day__item { grid-template-columns: 70px 14px 1fr auto; padding: 24px 32px; align-items: center; }
-  .day__time { padding-top: 0; }
-  .day__dot { margin-top: 0; }
-  .day__tag { grid-column: auto; }
-}
-
-.faq { display: grid; gap: var(--gap-l); }
-.faq__list { display: grid; gap: 10px; }
-.faq details { background: var(--card-dark); border: 1px solid var(--line-dark); border-radius: 14px; }
-.faq summary { list-style: none; cursor: pointer; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; font-weight: 500; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--font-mono); font-size: 22px; color: var(--terracotta-2); flex: none; }
-.faq details[open] summary::after { content: "\2212"; }
-.faq details p { padding: 0 20px 18px; color: var(--muted-on-dark); font-size: 16px; }
-@media (min-width: 900px) { .faq { grid-template-columns: 0.8fr 1.2fr; gap: var(--gap-xl); } }
 
 </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -808,11 +568,11 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
     </defs>
   </svg>
 
-  <!-- ===== 4.1. Шапка ===== -->
-  <header class="header">
-    <div class="container header__inner">
+  <!-- ===== 4.1. Шапка: стеклянная «таблетка» ===== -->
+  <header class="header" id="header">
+    <div class="header__bar">
       <a class="header__logo" href="#top" aria-label="Фактум — на главную">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTcuNCAxMDAiIHdpZHRoPSIxNTkwIiBoZWlnaHQ9IjQwMCI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LvQvtCz0L7RgtC40L88L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iciIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxNiIgeTE9Ijg0IiB4Mj0iODQiIHkyPSIxNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQjQ1MzJBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDk3NzNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjEzNC43IDM0LjkiIHRyYW5zZm9ybT0icm90YXRlKDM3IDUwIDUwKSIvPjxyZWN0IHg9IjQ1LjUiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg0IiByeD0iNC41IiBmaWxsPSIjRjZFRUU0Ii8+PGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iNyIgZmlsbD0iI0U4QjA0QSIvPjxnIGZpbGw9IiNGNkVFRTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMCA3MC4wMCkgc2NhbGUoMC4wNTcxNCAtMC4wNTcxNCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMCAwKSIgZD0iTTQ1My41NTE3MDE3MTI1NTE1IDQ1LjIyNDE0OTE0MzcyNDI2UTMyMS42MTIwNzQ1NzE4NjIxNCA0NS4yMjQxNDkxNDM3MjQyNiAyMjkuMjA2OTE1MjM5NTQwNDIgODEuMjI0MTQ5MTQzNzI0MjZRMTM2LjgwMTc1NTkwNzIxODczIDExNy4yMjQxNDkxNDM3MjQyNiA4OC4xMDc3OTMxOTMxNDk4IDE4NS40ODI3NjYwOTU4MTYxN1EzOS40MTM4MzA0NzkwODA4NiAyNTMuNzQxMzgzMDQ3OTA4MDcgMzkuNDEzODMwNDc5MDgwODYgMzUxLjI1ODYxNjk1MjA5MTlRMzkuNDEzODMwNDc5MDgwODYgNDQ5LjY0NjU0MjM4MDIyOTggODguMTA3NzkzMTkzMTQ5OCA1MTcuODQwNTA1MDk0Mjk4OFExMzYuODAxNzU1OTA3MjE4NzMgNTg2LjAzNDQ2NzgwODM2NzcgMjI5LjI3MTU2OTQ3NzU2MzQgNjIyLjAzNDQ2NzgwODM2NzdRMzIxLjc0MTM4MzA0NzkwODEgNjU4LjAzNDQ2NzgwODM2NzcgNDUzLjY4MTAxMDE4ODU5NzQ0IDY1OC4wMzQ0Njc4MDgzNjc3UTQ1NS42ODEwMTAxODg1OTc0NCA2NTguMDM0NDY3ODA4MzY3NyA0NjMuMTUwODIzNzU4OTQyMSA2NTguMDM0NDY3ODA4MzY3N1E0NzAuNjIwNjM3MzI5Mjg2OCA2NTguMDM0NDY3ODA4MzY3NyA0NzguMDkwNDUwODk5NjMxNSA2NTguMDM0NDY3ODA4MzY3N1E0ODUuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3NyA0ODYuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3N1E2MTguMjQxMjc0NjU4NTczNiA2NTguMDM0NDY3ODA4MzY3NyA3MDkuOTUyNDcxMjc2ODI2NCA2MjEuOTY5ODEzNTcwMzQ0N1E4MDEuNjYzNjY3ODk1MDc5MSA1ODUuOTA1MTU5MzMyMzIxNyA4NDkuNzkyOTc2MzcxMTI1MSA1MTcuMjc1ODUwODU2Mjc1N1E4OTcuOTIyMjg0ODQ3MTcxIDQ0OC42NDY1NDIzODAyMjk4IDg5Ny45MjIyODQ4NDcxNzEgMzUxLjI1ODYxNjk1MjA5MTlRODk3LjkyMjI4NDg0NzE3MSAyNTQuODcwNjkxNTIzOTU0MDQgODUwLjQyMjI4NDg0NzE3MSAxODYuMTc2NzI4ODA5ODg1MVE4MDIuOTIyMjg0ODQ3MTcxIDExNy40ODI3NjYwOTU4MTYxNyA3MTIuNDA1MDUwOTQyOTg3MSA4MS4zNTM0NTc2MTk3NzAyMVE2MjEuODg3ODE3MDM4ODAzNCA0NS4yMjQxNDkxNDM3MjQyNiA0OTIuNDY1NDIzODAyMjk3ODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDkwLjMzNjExNTMyNjI1MTkgNDUuMjI0MTQ5MTQzNzI0MjYgNDgxLjY3MjMzOTA0MTgzODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDczLjAwODU2Mjc1NzQyNDY3IDQ1LjIyNDE0OTE0MzcyNDI2IDQ2NC40MDk0NDA3MTEwMzQgNDUuMjI0MTQ5MTQzNzI0MjZRNDU1LjgxMDMxODY2NDY0MzQgNDUuMjI0MTQ5MTQzNzI0MjYgNDUzLjU1MTcwMTcxMjU1MTUgNDUuMjI0MTQ5MTQzNzI0MjZaTTQ2Ni43MTU0Nzc5OTY5NjUxIDE0NS45OTEyMjA0NjM5MDYzNlE0NjguODQ0Nzg2NDczMDExIDE0NS45OTEyMjA0NjM5MDYzNiA0NzIuOTI2Njc0NjE1MjE3ODUgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTQ3Ny4wMDg1NjI3NTc0MjQ2NyAxNDUuOTkxMjIwNDYzOTA2MzYgNDc4LjI2NzE3OTcwOTUxNjYgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTU3NC45Mzk2MjcxNDA2ODk0IDE0Ni44NjE5MTE5ODc4NjA0IDY0MC40ODI3NjYwOTU4MTYzIDE2OS45Mzk1MTg3NTEzNTQ4NVE3MDYuMDI1OTA1MDUwOTQzIDE5My4wMTcxMjU1MTQ4NDkzNCA3MzkuMzQ0ODk0ODYyMzQ1NyAyMzguNjI0OTE4NzA3OTk5MTRRNzcyLjY2Mzg4NDY3Mzc0ODIgMjg0LjIzMjcxMTkwMTE0ODk1IDc3Mi42NjM4ODQ2NzM3NDgyIDM1Mi4yNTg2MTY5NTIwOTE5UTc3Mi42NjM4ODQ2NzM3NDgyIDQyMC4yODQ1MjIwMDMwMzQ5IDczOC43ODAyNDA2MjQzMjI2IDQ2NS4zMjc2NjA5NTgxNjE3UTcwNC44OTY1OTY1NzQ4OTcgNTEwLjM3MDc5OTkxMzI4ODUgNjM5Ljg1MzQ1NzYxOTc3MDIgNTMzLjM4Mzc1MjQzODc2UTU3NC44MTAzMTg2NjQ2NDM0IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ4MC4zOTY0ODgxODU1NjI1MyA1NTYuMzk2NzA0OTY0MjMxNVE0NzkuMDA4NTYyNzU3NDI0NjcgNTU2LjM5NjcwNDk2NDIzMTUgNDc0LjA1NTk4MzA5MTI2MzggNTU2LjM5NjcwNDk2NDIzMTVRNDY5LjEwMzQwMzQyNTEwMjk1IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ2Ni43MTU0Nzc5OTY5NjUxIDU1Ni4zOTY3MDQ5NjQyMzE1UTM2Ny42NTUxMDUxMzc2NTQ0NiA1NTYuMzk2NzA0OTY0MjMxNSAzMDAuNDgyNjU3NzA2NDgxNyA1MzMuODgzNzUyNDM4NzZRMjMzLjMxMDIxMDI3NTMwODkyIDUxMS4zNzA3OTk5MTMyODg1IDE5OS40MjY1NjYyMjU4ODM0IDQ2NS44Mjc2NjA5NTgxNjE3UTE2NS41NDI5MjIxNzY0NTc4NCA0MjAuMjg0NTIyMDAzMDM0OSAxNjUuNTQyOTIyMTc2NDU3ODQgMzUxLjI1ODYxNjk1MjA5MTlRMTY1LjU0MjkyMjE3NjQ1Nzg0IDI4Mi4yMzI3MTE5MDExNDg5NSAyMDEuMTIwNTI4OTM5OTUyMyAyMzYuNjI0OTE4NzA3OTk5MTRRMjM2LjY5ODEzNTcwMzQ0Njc4IDE5MS4wMTcxMjU1MTQ4NDkzNCAzMDMuOTk5ODkxNjEwNjY1NSAxNjguNTA0MTcyOTg5Mzc3ODVRMzcxLjMwMTY0NzUxNzg4NDI1IDE0NS45OTEyMjA0NjM5MDYzNiA0NjYuNzE1NDc3OTk2OTY1MSAxNDUuOTkxMjIwNDYzOTA2MzZaTTQwOC45OTE0MzcyNDI1NzUzMyAtMjguMTYzNzc2Mjg0NDEzNjE1VjcyOC4wMzQ0Njc4MDgzNjc3SDUyOS4yMTUzNjk2MDc2MzA2Vi0yOC4xNjM3NzYyODQ0MTM2MTVaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTc3LjAgMCkiIGQ9Ik05LjA5NDg0MDY2NzY3ODMgMC4wIDMyMy44MDE3NTU5MDcyMTg3IDcwMC4wSDQ1Mi4xODk0NjQ1NTY2ODc2TDc2Ny43NjcwNzEzMjAxODIxIDAuMEg2MzEuNzMyODIwMjkwNDgzNUwzNjEuMzI3NTUyNTY4ODI3MjMgNjMwLjY2Mzg4NDY3Mzc0OEg0MTMuMjc1NzQyNDY2OTQxMkwxNDIuODcwNDc0NzQ1Mjg1MDcgMC4wWk0xNTQuNTI1Nzk2NjYxNjA4NSAxNjIuMDUxODEwMTAxODg1OTYgMTg5LjI3NTc0MjQ2Njk0MTI0IDI2NC4xMzc4NzEyMzM0NzA2SDU2Ny4wTDYwMi42MjA2MzczMjkyODY5IDE2Mi4wNTE4MTAxMDE4ODU5NloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzk0LjAgMCkiIGQ9Ik01NjAuNzg0NjMwMzkyMzY5NCAwIDMyNC4wOTQ4NDA2Njc2NzgzIDM0MS4wNjAzNzI4NTkzMTA2MyA0MjkuMzc5MTQ1ODkyMDQ0MiA0MDUuNzg0NDEzNjEzNzAwNCA3MDguMzcwNTgzMTM0NjE5NiAwWk05Ny43OTMxOTMxNDk3OTQwNiAwVjcwMEgyMjUuODI3NDQ0MTc5NDkyNzJWMFpNMTg3LjQzMDk1NTk5MzkzMDE4IDI5NC43OTMxOTMxNDk3OTQwNFY0MDYuNzg0NDEzNjEzNzAwNEg0MjIuODI3NDQ0MTc5NDkyOFYyOTQuNzkzMTkzMTQ5Nzk0MDRaTTQ0MS4wNjAxNTYwODA2NDE2NiAzMzUuNDQ4Mjk4Mjg3NDQ4NSAzMjEuNTc3NjA2NzYzNDk0NSAzNTEuMzUzNDU3NjE5NzcwMiA1NjAuODg4MDMzODE3NDcyMyA3MDBINjk4LjkyMjI4NDg0NzE3MVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTU2LjAgMCkiIGQ9Ik0yNDUuMzc5MzYyNjcwNzEzMiAwVjYyMS45ODI4NzQ0ODUxNTA3TDI3Ni4zNTM0NTc2MTk3NzAyIDU5MC4xMzgwODgwMTIxMzk2SDE0LjI1ODYxNjk1MjA5MTkxNVY3MDBINjA1Ljc1ODUwODU2Mjc1NzVWNTkwLjEzODA4ODAxMjEzOTZIMzQzLjY2MzY2Nzg5NTA3OTEzTDM3My43NjcwNzEzMjAxODIxIDYyMS45ODI4NzQ0ODUxNTA3VjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIxNi4wIDApIiBkPSJNNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDMgMTA4LjQyMjM5MzIzNjUwNTUzIDEwOS44NjE5MTE5ODc4NjA0UTE2My40NTY4NjEwNDQ4NzMyIDkxLjI0OTgzNzQxNTk5ODI2IDIwNS40MjIzOTMyMzY1MDU1IDEwMC4yMzI2MDM1MTE4MTQ0M1EyNDcuMzg3OTI1NDI4MTM3ODYgMTA5LjIxNTM2OTYwNzYzMDYgMjgwLjQ4Mjc2NjA5NTgxNjE1IDE2MS4wMTcxMjU1MTQ4NDkzNEwzMTQuNDgyNzY2MDk1ODE2MTUgMjE0LjI0MTI3NDY1ODU3MzZMMzI2LjY0NjU0MjM4MDIyOTggMjI4LjQwNTA1MDk0Mjk4NzJMNTcxLjQzOTczNTUzMDAyMzkgNzAwSDY5OS4zMTAyMTAyNzUzMDg5TDM5NC44MDE1MzkxMjg1NDk3MyAxMzQuNjg5NTcyOTQ2MDIyMVEzNTcuNTA4NDU0MzY4MDkwMTYgNjQuMzYyMDIwMzc3MTk0ODggMzA2LjkzOTUxODc1MTM1NDg1IDI3LjMxMDMxODY2NDY0MzM5N1EyNTYuMzcwNTgzMTM0NjE5NTUgLTkuNzQxMzgzMDQ3OTA4MDg3IDE5Ny41MjU3OTY2NjE2MDg1IC0xNC4xMjkzMDg0NzYwNDU5NTZRMTM4LjY4MTAxMDE4ODU5NzQ0IC0xOC41MTcyMzM5MDQxODM4MjYgNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDNaTTMyMy42NDY1NDIzODAyMjk4IDExNS42NzI0NDc0MzExNzI3NyAxMi40NDgyOTgyODc0NDg1MTYgNzAwSDE1MC44NzA0NzQ3NDUyODUwN0wzOTUuMDUxNTkzMzIzMjE3IDIxNS45ODI2NTc3MDY0ODE3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NjIuMCAwKSIgZD0iTTk4LjU2OTA0NDAwNjA2OTggMFY3MDBIMjA1LjQ5OTg5MTYxMDY2NTUxTDUxMS42MjA2MzczMjkyODY4IDE4OS4wMTcxMjU1MTQ4NDkzNEg0NTQuODk2NTk2NTc0ODk3MDVMNzU2LjUwMDEwODM4OTMzNDUgNzAwSDg2My40MzA5NTU5OTM5MzAyTDg2NC41NjAyNjQ0Njk5NzYxIDBINzQwLjk4Mjg3NDQ4NTE1MDdMNzM5Ljg1MzU2NjAwOTEwNDcgNTA2LjYwMzcyODU5MzEwNjQ0SDc2Ni4wMTczNDIyOTM1MTg0TDUxMC4zNjIwMjAzNzcxOTQ5IDc5LjU0MzEzODk1NTEyNjhINDUxLjYzNzk3OTYyMjgwNTFMMTkyLjMzNjExNTMyNjI1MTkgNTA2LjYwMzcyODU5MzEwNjQ0SDIyMi4xNDY0MzM5OTA4OTUzVjBaIi8+PC9nPjwvc3ZnPgo=" alt="Фактум" width="136" height="34">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTcuNCAxMDAiIHdpZHRoPSIxNTkwIiBoZWlnaHQ9IjQwMCI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LvQvtCz0L7RgtC40L88L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iciIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxNiIgeTE9Ijg0IiB4Mj0iODQiIHkyPSIxNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQjQ1MzJBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDk3NzNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjEzNC43IDM0LjkiIHRyYW5zZm9ybT0icm90YXRlKDM3IDUwIDUwKSIvPjxyZWN0IHg9IjQ1LjUiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg0IiByeD0iNC41IiBmaWxsPSIjMkExRTE3Ii8+PGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iNyIgZmlsbD0iI0U4QjA0QSIvPjxnIGZpbGw9IiMyQTFFMTciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMCA3MC4wMCkgc2NhbGUoMC4wNTcxNCAtMC4wNTcxNCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMCAwKSIgZD0iTTQ1My41NTE3MDE3MTI1NTE1IDQ1LjIyNDE0OTE0MzcyNDI2UTMyMS42MTIwNzQ1NzE4NjIxNCA0NS4yMjQxNDkxNDM3MjQyNiAyMjkuMjA2OTE1MjM5NTQwNDIgODEuMjI0MTQ5MTQzNzI0MjZRMTM2LjgwMTc1NTkwNzIxODczIDExNy4yMjQxNDkxNDM3MjQyNiA4OC4xMDc3OTMxOTMxNDk4IDE4NS40ODI3NjYwOTU4MTYxN1EzOS40MTM4MzA0NzkwODA4NiAyNTMuNzQxMzgzMDQ3OTA4MDcgMzkuNDEzODMwNDc5MDgwODYgMzUxLjI1ODYxNjk1MjA5MTlRMzkuNDEzODMwNDc5MDgwODYgNDQ5LjY0NjU0MjM4MDIyOTggODguMTA3NzkzMTkzMTQ5OCA1MTcuODQwNTA1MDk0Mjk4OFExMzYuODAxNzU1OTA3MjE4NzMgNTg2LjAzNDQ2NzgwODM2NzcgMjI5LjI3MTU2OTQ3NzU2MzQgNjIyLjAzNDQ2NzgwODM2NzdRMzIxLjc0MTM4MzA0NzkwODEgNjU4LjAzNDQ2NzgwODM2NzcgNDUzLjY4MTAxMDE4ODU5NzQ0IDY1OC4wMzQ0Njc4MDgzNjc3UTQ1NS42ODEwMTAxODg1OTc0NCA2NTguMDM0NDY3ODA4MzY3NyA0NjMuMTUwODIzNzU4OTQyMSA2NTguMDM0NDY3ODA4MzY3N1E0NzAuNjIwNjM3MzI5Mjg2OCA2NTguMDM0NDY3ODA4MzY3NyA0NzguMDkwNDUwODk5NjMxNSA2NTguMDM0NDY3ODA4MzY3N1E0ODUuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3NyA0ODYuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3N1E2MTguMjQxMjc0NjU4NTczNiA2NTguMDM0NDY3ODA4MzY3NyA3MDkuOTUyNDcxMjc2ODI2NCA2MjEuOTY5ODEzNTcwMzQ0N1E4MDEuNjYzNjY3ODk1MDc5MSA1ODUuOTA1MTU5MzMyMzIxNyA4NDkuNzkyOTc2MzcxMTI1MSA1MTcuMjc1ODUwODU2Mjc1N1E4OTcuOTIyMjg0ODQ3MTcxIDQ0OC42NDY1NDIzODAyMjk4IDg5Ny45MjIyODQ4NDcxNzEgMzUxLjI1ODYxNjk1MjA5MTlRODk3LjkyMjI4NDg0NzE3MSAyNTQuODcwNjkxNTIzOTU0MDQgODUwLjQyMjI4NDg0NzE3MSAxODYuMTc2NzI4ODA5ODg1MVE4MDIuOTIyMjg0ODQ3MTcxIDExNy40ODI3NjYwOTU4MTYxNyA3MTIuNDA1MDUwOTQyOTg3MSA4MS4zNTM0NTc2MTk3NzAyMVE2MjEuODg3ODE3MDM4ODAzNCA0NS4yMjQxNDkxNDM3MjQyNiA0OTIuNDY1NDIzODAyMjk3ODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDkwLjMzNjExNTMyNjI1MTkgNDUuMjI0MTQ5MTQzNzI0MjYgNDgxLjY3MjMzOTA0MTgzODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDczLjAwODU2Mjc1NzQyNDY3IDQ1LjIyNDE0OTE0MzcyNDI2IDQ2NC40MDk0NDA3MTEwMzQgNDUuMjI0MTQ5MTQzNzI0MjZRNDU1LjgxMDMxODY2NDY0MzQgNDUuMjI0MTQ5MTQzNzI0MjYgNDUzLjU1MTcwMTcxMjU1MTUgNDUuMjI0MTQ5MTQzNzI0MjZaTTQ2Ni43MTU0Nzc5OTY5NjUxIDE0NS45OTEyMjA0NjM5MDYzNlE0NjguODQ0Nzg2NDczMDExIDE0NS45OTEyMjA0NjM5MDYzNiA0NzIuOTI2Njc0NjE1MjE3ODUgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTQ3Ny4wMDg1NjI3NTc0MjQ2NyAxNDUuOTkxMjIwNDYzOTA2MzYgNDc4LjI2NzE3OTcwOTUxNjYgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTU3NC45Mzk2MjcxNDA2ODk0IDE0Ni44NjE5MTE5ODc4NjA0IDY0MC40ODI3NjYwOTU4MTYzIDE2OS45Mzk1MTg3NTEzNTQ4NVE3MDYuMDI1OTA1MDUwOTQzIDE5My4wMTcxMjU1MTQ4NDkzNCA3MzkuMzQ0ODk0ODYyMzQ1NyAyMzguNjI0OTE4NzA3OTk5MTRRNzcyLjY2Mzg4NDY3Mzc0ODIgMjg0LjIzMjcxMTkwMTE0ODk1IDc3Mi42NjM4ODQ2NzM3NDgyIDM1Mi4yNTg2MTY5NTIwOTE5UTc3Mi42NjM4ODQ2NzM3NDgyIDQyMC4yODQ1MjIwMDMwMzQ5IDczOC43ODAyNDA2MjQzMjI2IDQ2NS4zMjc2NjA5NTgxNjE3UTcwNC44OTY1OTY1NzQ4OTcgNTEwLjM3MDc5OTkxMzI4ODUgNjM5Ljg1MzQ1NzYxOTc3MDIgNTMzLjM4Mzc1MjQzODc2UTU3NC44MTAzMTg2NjQ2NDM0IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ4MC4zOTY0ODgxODU1NjI1MyA1NTYuMzk2NzA0OTY0MjMxNVE0NzkuMDA4NTYyNzU3NDI0NjcgNTU2LjM5NjcwNDk2NDIzMTUgNDc0LjA1NTk4MzA5MTI2MzggNTU2LjM5NjcwNDk2NDIzMTVRNDY5LjEwMzQwMzQyNTEwMjk1IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ2Ni43MTU0Nzc5OTY5NjUxIDU1Ni4zOTY3MDQ5NjQyMzE1UTM2Ny42NTUxMDUxMzc2NTQ0NiA1NTYuMzk2NzA0OTY0MjMxNSAzMDAuNDgyNjU3NzA2NDgxNyA1MzMuODgzNzUyNDM4NzZRMjMzLjMxMDIxMDI3NTMwODkyIDUxMS4zNzA3OTk5MTMyODg1IDE5OS40MjY1NjYyMjU4ODM0IDQ2NS44Mjc2NjA5NTgxNjE3UTE2NS41NDI5MjIxNzY0NTc4NCA0MjAuMjg0NTIyMDAzMDM0OSAxNjUuNTQyOTIyMTc2NDU3ODQgMzUxLjI1ODYxNjk1MjA5MTlRMTY1LjU0MjkyMjE3NjQ1Nzg0IDI4Mi4yMzI3MTE5MDExNDg5NSAyMDEuMTIwNTI4OTM5OTUyMyAyMzYuNjI0OTE4NzA3OTk5MTRRMjM2LjY5ODEzNTcwMzQ0Njc4IDE5MS4wMTcxMjU1MTQ4NDkzNCAzMDMuOTk5ODkxNjEwNjY1NSAxNjguNTA0MTcyOTg5Mzc3ODVRMzcxLjMwMTY0NzUxNzg4NDI1IDE0NS45OTEyMjA0NjM5MDYzNiA0NjYuNzE1NDc3OTk2OTY1MSAxNDUuOTkxMjIwNDYzOTA2MzZaTTQwOC45OTE0MzcyNDI1NzUzMyAtMjguMTYzNzc2Mjg0NDEzNjE1VjcyOC4wMzQ0Njc4MDgzNjc3SDUyOS4yMTUzNjk2MDc2MzA2Vi0yOC4xNjM3NzYyODQ0MTM2MTVaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTc3LjAgMCkiIGQ9Ik05LjA5NDg0MDY2NzY3ODMgMC4wIDMyMy44MDE3NTU5MDcyMTg3IDcwMC4wSDQ1Mi4xODk0NjQ1NTY2ODc2TDc2Ny43NjcwNzEzMjAxODIxIDAuMEg2MzEuNzMyODIwMjkwNDgzNUwzNjEuMzI3NTUyNTY4ODI3MjMgNjMwLjY2Mzg4NDY3Mzc0OEg0MTMuMjc1NzQyNDY2OTQxMkwxNDIuODcwNDc0NzQ1Mjg1MDcgMC4wWk0xNTQuNTI1Nzk2NjYxNjA4NSAxNjIuMDUxODEwMTAxODg1OTYgMTg5LjI3NTc0MjQ2Njk0MTI0IDI2NC4xMzc4NzEyMzM0NzA2SDU2Ny4wTDYwMi42MjA2MzczMjkyODY5IDE2Mi4wNTE4MTAxMDE4ODU5NloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzk0LjAgMCkiIGQ9Ik01NjAuNzg0NjMwMzkyMzY5NCAwIDMyNC4wOTQ4NDA2Njc2NzgzIDM0MS4wNjAzNzI4NTkzMTA2MyA0MjkuMzc5MTQ1ODkyMDQ0MiA0MDUuNzg0NDEzNjEzNzAwNCA3MDguMzcwNTgzMTM0NjE5NiAwWk05Ny43OTMxOTMxNDk3OTQwNiAwVjcwMEgyMjUuODI3NDQ0MTc5NDkyNzJWMFpNMTg3LjQzMDk1NTk5MzkzMDE4IDI5NC43OTMxOTMxNDk3OTQwNFY0MDYuNzg0NDEzNjEzNzAwNEg0MjIuODI3NDQ0MTc5NDkyOFYyOTQuNzkzMTkzMTQ5Nzk0MDRaTTQ0MS4wNjAxNTYwODA2NDE2NiAzMzUuNDQ4Mjk4Mjg3NDQ4NSAzMjEuNTc3NjA2NzYzNDk0NSAzNTEuMzUzNDU3NjE5NzcwMiA1NjAuODg4MDMzODE3NDcyMyA3MDBINjk4LjkyMjI4NDg0NzE3MVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTU2LjAgMCkiIGQ9Ik0yNDUuMzc5MzYyNjcwNzEzMiAwVjYyMS45ODI4NzQ0ODUxNTA3TDI3Ni4zNTM0NTc2MTk3NzAyIDU5MC4xMzgwODgwMTIxMzk2SDE0LjI1ODYxNjk1MjA5MTkxNVY3MDBINjA1Ljc1ODUwODU2Mjc1NzVWNTkwLjEzODA4ODAxMjEzOTZIMzQzLjY2MzY2Nzg5NTA3OTEzTDM3My43NjcwNzEzMjAxODIxIDYyMS45ODI4NzQ0ODUxNTA3VjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIxNi4wIDApIiBkPSJNNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDMgMTA4LjQyMjM5MzIzNjUwNTUzIDEwOS44NjE5MTE5ODc4NjA0UTE2My40NTY4NjEwNDQ4NzMyIDkxLjI0OTgzNzQxNTk5ODI2IDIwNS40MjIzOTMyMzY1MDU1IDEwMC4yMzI2MDM1MTE4MTQ0M1EyNDcuMzg3OTI1NDI4MTM3ODYgMTA5LjIxNTM2OTYwNzYzMDYgMjgwLjQ4Mjc2NjA5NTgxNjE1IDE2MS4wMTcxMjU1MTQ4NDkzNEwzMTQuNDgyNzY2MDk1ODE2MTUgMjE0LjI0MTI3NDY1ODU3MzZMMzI2LjY0NjU0MjM4MDIyOTggMjI4LjQwNTA1MDk0Mjk4NzJMNTcxLjQzOTczNTUzMDAyMzkgNzAwSDY5OS4zMTAyMTAyNzUzMDg5TDM5NC44MDE1MzkxMjg1NDk3MyAxMzQuNjg5NTcyOTQ2MDIyMVEzNTcuNTA4NDU0MzY4MDkwMTYgNjQuMzYyMDIwMzc3MTk0ODggMzA2LjkzOTUxODc1MTM1NDg1IDI3LjMxMDMxODY2NDY0MzM5N1EyNTYuMzcwNTgzMTM0NjE5NTUgLTkuNzQxMzgzMDQ3OTA4MDg3IDE5Ny41MjU3OTY2NjE2MDg1IC0xNC4xMjkzMDg0NzYwNDU5NTZRMTM4LjY4MTAxMDE4ODU5NzQ0IC0xOC41MTcyMzM5MDQxODM4MjYgNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDNaTTMyMy42NDY1NDIzODAyMjk4IDExNS42NzI0NDc0MzExNzI3NyAxMi40NDgyOTgyODc0NDg1MTYgNzAwSDE1MC44NzA0NzQ3NDUyODUwN0wzOTUuMDUxNTkzMzIzMjE3IDIxNS45ODI2NTc3MDY0ODE3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NjIuMCAwKSIgZD0iTTk4LjU2OTA0NDAwNjA2OTggMFY3MDBIMjA1LjQ5OTg5MTYxMDY2NTUxTDUxMS42MjA2MzczMjkyODY4IDE4OS4wMTcxMjU1MTQ4NDkzNEg0NTQuODk2NTk2NTc0ODk3MDVMNzU2LjUwMDEwODM4OTMzNDUgNzAwSDg2My40MzA5NTU5OTM5MzAyTDg2NC41NjAyNjQ0Njk5NzYxIDBINzQwLjk4Mjg3NDQ4NTE1MDdMNzM5Ljg1MzU2NjAwOTEwNDcgNTA2LjYwMzcyODU5MzEwNjQ0SDc2Ni4wMTczNDIyOTM1MTg0TDUxMC4zNjIwMjAzNzcxOTQ5IDc5LjU0MzEzODk1NTEyNjhINDUxLjYzNzk3OTYyMjgwNTFMMTkyLjMzNjExNTMyNjI1MTkgNTA2LjYwMzcyODU5MzEwNjQ0SDIyMi4xNDY0MzM5OTA4OTUzVjBaIi8+PC9nPjwvc3ZnPgo=" alt="Фактум" width="120" height="30">
       </a>
       <nav class="nav" id="site-nav" aria-label="Основное меню">
         <ul class="nav__list">
@@ -822,9 +582,9 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
           <li><a class="nav__link" href="#security">Безопасность</a></li>
           <li><a class="nav__link" href="#contacts">Контакты</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" href="#request">Разобрать мою задачу</a>
+        <a class="btn nav__cta" href="#request">Разобрать мою задачу</a>
       </nav>
-      <a class="btn btn--primary btn--small header__cta" href="#request">Разобрать мою задачу</a>
+      <a class="btn header__cta" href="#request">Разобрать мою задачу</a>
       <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
@@ -832,22 +592,35 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
   </header>
 
   <main id="main">
-    <!-- ===== 4.2. Первый экран ===== -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <h1 id="hero-title">Задачи — агентам, <span class="accent">факты — вам</span></h1>
-          <p class="lead">ИИ-агенты Фактума берут на себя нудные и цикличные операционные задачи: сверки, проверки, отчёты. Каждый день, по расписанию, без напоминаний. Вам остаётся готовый факт с доказательством.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#request">Разобрать мою задачу</a>
-            <a class="btn btn--ghost" href="#how">Как это работает</a>
+    <!-- ===== 4.2. Первый экран: главы «задача → цикл → факт» на прокрутке ===== -->
+    <section class="hero hero--pin" id="top" aria-labelledby="hero-title">
+      <div class="hero__pin">
+        <div class="hero__bg grid-bg" aria-hidden="true"></div>
+        <div class="hero__word" aria-hidden="true">ФАКТ</div>
+        <div class="container hero__grid">
+          <div>
+            <p class="hero__kicker"><i aria-hidden="true"></i>ИИ-агенты, которые приносят факты</p>
+            <h1 id="hero-title">Задачи — агентам, <span class="accent">факты — вам</span></h1>
+            <p class="hero__lead">ИИ-агенты Фактума берут на себя нудные и цикличные операционные задачи: сверки, проверки, отчёты. Каждый день, по расписанию, без напоминаний. Вам остаётся готовый факт с доказательством.</p>
+            <div class="hero__actions">
+              <a class="btn" href="#request">Разобрать мою задачу</a>
+              <a class="btn btn--ghost" href="#how">Как это работает</a>
+            </div>
+            <ul class="chapters" aria-label="Как агент работает: три шага">
+              <li><button type="button" data-i="0" class="on"><b>01</b>Задача</button></li>
+              <li><button type="button" data-i="1"><b>02</b>Цикл</button></li>
+              <li><button type="button" data-i="2"><b>03</b>Факт</button></li>
+            </ul>
+            <p class="chapter-text" id="chapter-text" aria-live="polite">Вы один раз объясняете, что и как проверять.</p>
           </div>
-        </div>
-        <div class="hero__visual">
-          <div class="hero__mark"><svg class="mark mark--build" viewBox="0 0 100 100" role="img" aria-label="Знак Фактума: ось, кольцо и медовая точка"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#F6EEE4"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
-          <div class="notice notice--sm" data-notice>
+          <div class="stage" id="stage">
+            <span class="stage__orbit stage__orbit--2" aria-hidden="true"></span>
+            <span class="stage__orbit stage__orbit--1" aria-hidden="true"></span>
+            <div class="stage__mark"><svg class="mark mark--full mark--onview play" viewBox="0 0 100 100" role="img" aria-label="Знак Фактума: ось, кольцо и медовая точка"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
+            <span class="stage__status" id="stage-status" data-state="done" aria-hidden="true"><i></i><span>факт готов · 08:30</span></span>
+            <div class="stage__note" aria-hidden="true"><div class="notice notice--sm" data-notice>
               <div class="notice__head">
-                <img class="notice__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LjQutC+0L3QutCwPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMUMxNjEyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQgMTQpIHNjYWxlKDAuNzIpIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTYiIHkxPSI4NCIgeDI9Ijg0IiB5Mj0iMTYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I0NTMyQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5NzczRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMzQuNyAzNC45IiB0cmFuc2Zvcm09InJvdGF0ZSgzNyA1MCA1MCkiLz48cmVjdCB4PSI0NS41IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI4NCIgcng9IjQuNSIgZmlsbD0iI0Y2RUVFNCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNTAiIHI9IjciIGZpbGw9IiNFOEIwNEEiLz48L2c+PC9zdmc+Cg==" alt="" width="36" height="36">
+                <img class="notice__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LjQutC+0L3QutCwPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMUMxNjEyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQgMTQpIHNjYWxlKDAuNzIpIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTYiIHkxPSI4NCIgeDI9Ijg0IiB5Mj0iMTYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I0NTMyQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5NzczRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMzQuNyAzNC45IiB0cmFuc2Zvcm09InJvdGF0ZSgzNyA1MCA1MCkiLz48cmVjdCB4PSI0NS41IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI4NCIgcng9IjQuNSIgZmlsbD0iI0Y2RUVFNCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNTAiIHI9IjciIGZpbGw9IiNFOEIwNEEiLz48L2c+PC9zdmc+Cg==" alt="" width="34" height="34">
                 <span class="notice__name">Фактум</span>
                 <span class="notice__time">08:30</span>
               </div>
@@ -856,48 +629,49 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
                 <li class="notice__row" style="--i:1"><span class="notice__dot notice__dot--need" aria-hidden="true"></span>Склад: у 3 позиций срок через 7 дней</li>
                 <li class="notice__row" style="--i:2"><span class="notice__dot notice__dot--need" aria-hidden="true"></span>Точка 2 не прислала фотоотчёт</li>
               </ul>
-            </div>
+            </div></div>
+          </div>
         </div>
+        <div class="hero__progress" aria-hidden="true"><i id="hero-progress"></i></div>
       </div>
     </section>
 
-
-    <!-- ===== Полоса фактов о подходе (без цифр) ===== -->
+    <!-- ===== Полоса подхода (без цифр) ===== -->
     <section class="strip" aria-label="Коротко о подходе">
       <div class="container">
         <ul class="strip__list">
           <li class="reveal"><strong>Ваши системы</strong><span>агент работает с тем, что уже есть</span></li>
-          <li class="reveal"><strong>Каждый день</strong><span>по расписанию, без напоминаний</span></li>
-          <li class="reveal"><strong>С доказательством</strong><span>чеки и фото вместе с фактом</span></li>
-          <li class="reveal"><strong>Решает человек</strong><span>агент приносит факты, не выводы</span></li>
+          <li class="reveal" style="--d:80ms"><strong>Каждый день</strong><span>по расписанию, без напоминаний</span></li>
+          <li class="reveal" style="--d:160ms"><strong>С доказательством</strong><span>чеки и фото вместе с фактом</span></li>
+          <li class="reveal" style="--d:240ms"><strong>Решает человек</strong><span>агент приносит факты, не выводы</span></li>
         </ul>
       </div>
     </section>
 
     <!-- ===== 4.3. Как работает ===== -->
-    <section class="section section--alt" id="how" aria-labelledby="how-title">
+    <section class="sec" id="how" aria-labelledby="how-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Как работает</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>01</b>Как работает</p>
           <h2 id="how-title">Чат-бот — консультант. Агент — сотрудник</h2>
         </div>
         <ol class="steps">
           <li class="step reveal">
-            <div class="step__mark"><svg class="mark mark--axis" viewBox="0 0 100 100" role="img" aria-label="Шаг 1: только ось"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#F6EEE4"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
-            <p class="step__num">01</p>
+            <div class="step__mark"><svg class="mark mark--axis" viewBox="0 0 100 100" role="img" aria-label="Шаг 1: только ось"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
+            <span class="step__num">01</span>
             <h3>Задача</h3>
             <p>Вы один раз объясняете, что и как проверять: кассу с банком, сроки на складе, фотоотчёты точек.</p>
           </li>
-          <li class="step reveal">
-            <div class="step__mark"><svg class="mark mark--work" viewBox="0 0 100 100" role="img" aria-label="Шаг 2: ось и вращающееся кольцо — агент работает"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#F6EEE4"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
-            <p class="step__num">02</p>
+          <li class="step reveal" style="--d:100ms">
+            <div class="step__mark"><svg class="mark mark--work" viewBox="0 0 100 100" role="img" aria-label="Шаг 2: ось и вращающееся кольцо — агент работает"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
+            <span class="step__num">02</span>
             <h3>Цикл</h3>
             <p>Агент сам заходит в ваши системы и таблицы и сверяет данные по вашим правилам каждый день.</p>
             <span class="step__status">агент работает</span>
           </li>
-          <li class="step reveal">
-            <div class="step__mark"><svg class="mark mark--full mark--onview" viewBox="0 0 100 100" role="img" aria-label="Шаг 3: ось, кольцо и медовая точка — факт готов"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#F6EEE4"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
-            <p class="step__num">03</p>
+          <li class="step reveal" style="--d:200ms">
+            <div class="step__mark"><svg class="mark mark--full mark--onview" viewBox="0 0 100 100" role="img" aria-label="Шаг 3: ось, кольцо и медовая точка — факт готов"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
+            <span class="step__num">03</span>
             <h3>Факт</h3>
             <p>Вам приходит короткое сообщение в Телеграм: что сошлось, что не сделано, что заканчивается. С чеками и фото.</p>
             <span class="step__status">факт готов</span>
@@ -906,53 +680,55 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
       </div>
     </section>
 
-
-    <!-- ===== Один день агента (иллюстрация, не данные клиента) ===== -->
-    <section class="section" id="day" aria-labelledby="day-title">
+    <!-- ===== Один день агента: консоль (иллюстрация, не данные клиента) ===== -->
+    <section class="sec sec--alt" id="day" aria-labelledby="day-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Один день</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>02</b>Один день</p>
           <h2 id="day-title">Пока вы заняты делом, агент проходит свой круг</h2>
-          <p>Пример рабочего дня. Иллюстрация, не данные конкретной компании.</p>
         </div>
-        <ol class="day reveal">
-          <li class="day__item"><span class="day__time">06:00</span><span class="day__dot day__dot--ok" aria-hidden="true"></span><div><h3>Касса и банк</h3><p>Выручка сверена с поступлениями, расхождений нет.</p></div><span class="day__tag">сошлось</span></li>
-          <li class="day__item"><span class="day__time">07:30</span><span class="day__dot day__dot--need" aria-hidden="true"></span><div><h3>Склад и сроки</h3><p>У нескольких позиций заканчивается срок: список готов.</p></div><span class="day__tag day__tag--need">нужен человек</span></li>
-          <li class="day__item"><span class="day__time">08:00</span><span class="day__dot day__dot--need" aria-hidden="true"></span><div><h3>Фотоотчёты</h3><p>Одна точка не прислала отчёт: агент отметил, какая.</p></div><span class="day__tag day__tag--need">нужен человек</span></li>
-          <li class="day__item"><span class="day__time">08:30</span><span class="day__dot day__dot--ok" aria-hidden="true"></span><div><h3>Сообщение владельцу</h3><p>Короткая сводка в Телеграм с чеками и фото. Минута на чтение.</p></div><span class="day__tag">факт готов</span></li>
-        </ol>
+        <div class="console reveal" data-console>
+          <div class="console__bar" aria-hidden="true"><i></i><i></i><i></i><span>агент · журнал дня</span><em>в работе</em></div>
+          <ol class="day">
+            <li class="day__item" style="--i:0"><span class="day__time">06:00</span><span class="day__dot day__dot--ok" aria-hidden="true"></span><div><h3>Касса и банк</h3><p>Выручка сверена с поступлениями, расхождений нет.</p></div><span class="day__tag">сошлось</span></li>
+            <li class="day__item" style="--i:1"><span class="day__time">07:30</span><span class="day__dot day__dot--need" aria-hidden="true"></span><div><h3>Склад и сроки</h3><p>У нескольких позиций заканчивается срок: список готов.</p></div><span class="day__tag day__tag--need">нужен человек</span></li>
+            <li class="day__item" style="--i:2"><span class="day__time">08:00</span><span class="day__dot day__dot--need" aria-hidden="true"></span><div><h3>Фотоотчёты</h3><p>Одна точка не прислала отчёт: агент отметил, какая.</p></div><span class="day__tag day__tag--need">нужен человек</span></li>
+            <li class="day__item" style="--i:3"><span class="day__time">08:30</span><span class="day__dot day__dot--ok" aria-hidden="true"></span><div><h3>Сообщение владельцу</h3><p>Короткая сводка в Телеграм с чеками и фото. Минута на чтение.</p></div><span class="day__tag">факт готов</span></li>
+          </ol>
+        </div>
+        <p class="console__note">Пример рабочего дня. Иллюстрация, не данные конкретной компании.</p>
       </div>
     </section>
 
-    <!-- ===== 4.4. Задачи ===== -->
-    <section class="section" id="tasks" aria-labelledby="tasks-title">
+    <!-- ===== 4.4. Задачи: строки с номерами ===== -->
+    <section class="sec" id="tasks" aria-labelledby="tasks-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Задачи</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>03</b>Задачи</p>
           <h2 id="tasks-title">Что можно отдать агенту уже сейчас</h2>
         </div>
-        <ul class="grid-tasks">
-          <li class="reveal"><article class="task"><svg class="task__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 20h36"/><path d="M13 29h8"/></svg><h3>Касса и банк</h3><p>Сверяет выручку с поступлениями и показывает расхождения с чеками.</p></article></li>
-          <li class="reveal"><article class="task"><svg class="task__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 24 7l18 9v18L24 43 6 34z"/><path d="M6 16l18 9 18-9"/><path d="M24 25v18"/></svg><h3>Склад и сроки</h3><p>Следит за остатками и заранее пишет, у чего заканчивается срок.</p></article></li>
-          <li class="reveal"><article class="task"><svg class="task__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15h8l3-5h10l3 5h8a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V17a2 2 0 0 1 2-2z"/><circle cx="24" cy="26" r="7"/></svg><h3>Фотоотчёты</h3><p>Проверяет, все ли точки прислали отчёт и соответствует ли он стандарту.</p></article></li>
-          <li class="reveal"><article class="task"><svg class="task__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="4"/><path d="M7 18h34M7 29h34M20 18v23"/></svg><h3>Отчёты и таблицы</h3><p>Собирает данные из разных источников в один понятный отчёт.</p></article></li>
-          <li class="reveal"><article class="task"><svg class="task__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="25" r="16"/><path d="M24 15v10l7 4"/><path d="M17 5h14"/></svg><h3>Напоминания и контроль сроков</h3><p>Следит за дедлайнами, счетами и договорами.</p></article></li>
-          <li class="reveal"><a class="task task--own" href="#request"><svg class="task__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 10v28M10 24h28"/></svg><h3>Ваша задача</h3><p>Есть своя рутина? Расскажите — разберём, можно ли отдать её агенту.</p><span class="task__more">Рассказать о задаче</span></a></li>
+        <ul class="rows">
+          <li class="reveal"><div class="row"><span class="row__n">01</span><svg class="row__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 20h36"/><path d="M13 29h8"/></svg><h3>Касса и банк</h3><p>Сверяет выручку с поступлениями и показывает расхождения с чеками.</p></div></li>
+          <li class="reveal"><div class="row"><span class="row__n">02</span><svg class="row__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 24 7l18 9v18L24 43 6 34z"/><path d="M6 16l18 9 18-9"/><path d="M24 25v18"/></svg><h3>Склад и сроки</h3><p>Следит за остатками и заранее пишет, у чего заканчивается срок.</p></div></li>
+          <li class="reveal"><div class="row"><span class="row__n">03</span><svg class="row__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15h8l3-5h10l3 5h8a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V17a2 2 0 0 1 2-2z"/><circle cx="24" cy="26" r="7"/></svg><h3>Фотоотчёты</h3><p>Проверяет, все ли точки прислали отчёт и соответствует ли он стандарту.</p></div></li>
+          <li class="reveal"><div class="row"><span class="row__n">04</span><svg class="row__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="4"/><path d="M7 18h34M7 29h34M20 18v23"/></svg><h3>Отчёты и таблицы</h3><p>Собирает данные из разных источников в один понятный отчёт.</p></div></li>
+          <li class="reveal"><div class="row"><span class="row__n">05</span><svg class="row__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="25" r="16"/><path d="M24 15v10l7 4"/><path d="M17 5h14"/></svg><h3>Напоминания и контроль сроков</h3><p>Следит за дедлайнами, счетами и договорами.</p></div></li>
+          <li class="reveal"><a class="row row--own" href="#request"><span class="row__n">06</span><svg class="row__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 10v28M10 24h28"/></svg><h3>Ваша задача</h3><p>Есть своя рутина? Расскажите — разберём, можно ли отдать её агенту.</p><span class="row__arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== 4.5. Как выглядит факт ===== -->
-    <section class="section section--alt" id="fact" aria-labelledby="fact-title">
+    <!-- ===== 4.5. Как выглядит факт (тёмная перебивка) ===== -->
+    <section class="sec dark" id="fact" aria-labelledby="fact-title">
       <div class="container fact-grid">
-        <div class="section__head reveal" style="margin-bottom:0">
-          <p class="eyebrow">Пример</p>
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="label"><b>04</b>Пример факта</p>
           <h2 id="fact-title">Минута на чтение — и вы знаете, куда направить внимание</h2>
         </div>
         <div>
-          <div class="notice reveal" data-notice>
+          <div class="notice" data-notice>
               <div class="notice__head">
-                <img class="notice__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LjQutC+0L3QutCwPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMUMxNjEyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQgMTQpIHNjYWxlKDAuNzIpIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTYiIHkxPSI4NCIgeDI9Ijg0IiB5Mj0iMTYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I0NTMyQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5NzczRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMzQuNyAzNC45IiB0cmFuc2Zvcm09InJvdGF0ZSgzNyA1MCA1MCkiLz48cmVjdCB4PSI0NS41IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI4NCIgcng9IjQuNSIgZmlsbD0iI0Y2RUVFNCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNTAiIHI9IjciIGZpbGw9IiNFOEIwNEEiLz48L2c+PC9zdmc+Cg==" alt="" width="36" height="36">
+                <img class="notice__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LjQutC+0L3QutCwPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMUMxNjEyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQgMTQpIHNjYWxlKDAuNzIpIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTYiIHkxPSI4NCIgeDI9Ijg0IiB5Mj0iMTYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I0NTMyQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q5NzczRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMzQuNyAzNC45IiB0cmFuc2Zvcm09InJvdGF0ZSgzNyA1MCA1MCkiLz48cmVjdCB4PSI0NS41IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI4NCIgcng9IjQuNSIgZmlsbD0iI0Y2RUVFNCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNTAiIHI9IjciIGZpbGw9IiNFOEIwNEEiLz48L2c+PC9zdmc+Cg==" alt="" width="34" height="34">
                 <span class="notice__name">Фактум</span>
                 <span class="notice__time">08:30</span>
               </div>
@@ -968,59 +744,60 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
     </section>
 
     <!-- ===== 4.6. Для кого ===== -->
-    <section class="section" id="audience" aria-labelledby="audience-title">
+    <section class="sec" id="audience" aria-labelledby="audience-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Для кого</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>05</b>Для кого</p>
           <h2 id="audience-title">Кому подходит</h2>
         </div>
-        <ul class="grid-audience">
-          <li class="reveal"><article class="tile"><h3>Рестораны и кафе</h3><p>Выручка, списания, стандарты подачи и чистоты.</p></article></li>
-          <li class="reveal"><article class="tile"><h3>Отели</h3><p>Загрузка, уборка номеров, сверка оплат.</p></article></li>
-          <li class="reveal"><article class="tile"><h3>Сети и склады</h3><p>Остатки, сроки, отчёты точек.</p></article></li>
-          <li class="reveal"><article class="tile"><h3>Учреждения</h3><p>Поликлиники и вузы: регламенты, журналы, контроль сроков.</p></article></li>
+        <ul class="tiles">
+          <li class="reveal"><article class="tile"><span class="tile__n">/01</span><h3>Рестораны и кафе</h3><p>Выручка, списания, стандарты подачи и чистоты.</p></article></li>
+          <li class="reveal" style="--d:80ms"><article class="tile"><span class="tile__n">/02</span><h3>Отели</h3><p>Загрузка, уборка номеров, сверка оплат.</p></article></li>
+          <li class="reveal" style="--d:160ms"><article class="tile"><span class="tile__n">/03</span><h3>Сети и склады</h3><p>Остатки, сроки, отчёты точек.</p></article></li>
+          <li class="reveal" style="--d:240ms"><article class="tile"><span class="tile__n">/04</span><h3>Учреждения</h3><p>Поликлиники и вузы: регламенты, журналы, контроль сроков.</p></article></li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== 4.7. Данные остаются у вас (светлая секция) ===== -->
-    <section class="section section--light" id="security" aria-labelledby="security-title">
+    <!-- ===== 4.7. Данные остаются у вас ===== -->
+    <section class="sec sec--alt" id="security" aria-labelledby="security-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Безопасность</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>06</b>Безопасность</p>
           <h2 id="security-title">Данные остаются у вас</h2>
         </div>
-        <!-- ВАЖНО: формулировку про локальные ИИ-модели и собственные серверы подтвердить перед публикацией -->
-        <p class="security__text reveal">Агенты работают на локальных ИИ-моделях и собственных серверах. Данные вашего бизнеса никуда не уходят.</p>
-        <ul class="points">
-          <li class="point reveal"><span class="point__dot" aria-hidden="true"></span>Работаем по договору</li>
-          <li class="point reveal"><span class="point__dot" aria-hidden="true"></span>Доступ агента только к тому, что нужно для задачи</li>
-          <li class="point reveal"><span class="point__dot" aria-hidden="true"></span>Решения принимает человек, агент приносит факты</li>
-        </ul>
+        <div class="secure">
+          <!-- ВАЖНО: формулировку про локальные ИИ-модели и собственные серверы подтвердить перед публикацией -->
+          <p class="secure__text reveal">Агенты работают на локальных ИИ-моделях и собственных серверах. Данные вашего бизнеса никуда не уходят.</p>
+          <ul class="points reveal">
+            <li class="point"><i>01</i>Работаем по договору</li>
+            <li class="point"><i>02</i>Доступ агента только к тому, что нужно для задачи</li>
+            <li class="point"><i>03</i>Решения принимает человек, агент приносит факты</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- ===== 4.8. Как начать ===== -->
-    <section class="section section--alt" id="start" aria-labelledby="start-title">
+    <section class="sec" id="start" aria-labelledby="start-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Как начать</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>07</b>Как начать</p>
           <h2 id="start-title">Начинаем с одной задачи</h2>
         </div>
-        <ol class="start-steps">
-          <li class="start-step reveal"><span class="start-step__num" aria-hidden="true">1</span><h3>Разбор</h3><p>Выбираем вместе самую нудную задачу и правила проверки.</p></li>
-          <li class="start-step reveal"><span class="start-step__num" aria-hidden="true">2</span><h3>Настройка</h3><p>Разворачиваем готового агента под ваши системы. Это готовый продукт, а не разработка с нуля.</p></li>
-          <li class="start-step reveal"><span class="start-step__num" aria-hidden="true">3</span><h3>Неделя наблюдения</h3><p>Смотрим на факты вместе и решаем, что дальше.</p></li>
+        <ol class="start">
+          <li class="reveal"><span class="start__n" aria-hidden="true">1</span><h3>Разбор</h3><p>Выбираем вместе самую нудную задачу и правила проверки.</p></li>
+          <li class="reveal" style="--d:100ms"><span class="start__n" aria-hidden="true">2</span><h3>Настройка</h3><p>Разворачиваем готового агента под ваши системы. Это готовый продукт, а не разработка с нуля.</p></li>
+          <li class="reveal" style="--d:200ms"><span class="start__n" aria-hidden="true">3</span><h3>Неделя наблюдения</h3><p>Смотрим на факты вместе и решаем, что дальше.</p></li>
         </ol>
       </div>
     </section>
 
-
     <!-- ===== Частые вопросы (ответы только из утверждённых текстов) ===== -->
-    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+    <section class="sec sec--alt" id="faq" aria-labelledby="faq-title">
       <div class="container faq">
-        <div class="section__head reveal">
-          <p class="eyebrow">Вопросы</p>
+        <div class="sec-head reveal">
+          <p class="label"><b>08</b>Вопросы</p>
           <h2 id="faq-title">Частые вопросы</h2>
         </div>
         <div class="faq__list reveal">
@@ -1038,34 +815,36 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
     <section class="more" id="more" aria-labelledby="more-title">
       <div class="container">
         <h2 id="more-title" class="reveal">Ещё умеем</h2>
-        <ul class="grid-more">
-          <li class="reveal"><article class="more-card"><h3>Сайты</h3><p>Разработка сайтов для бизнеса.</p></article></li>
-          <li class="reveal"><article class="more-card"><h3>Программы</h3><p>Внутренние системы и интеграции под задачи компании.</p></article></li>
-          <li class="reveal"><article class="more-card"><h3>ИБ</h3><p>Информационная безопасность, проверка защищённости по договору и администрирование сетей.</p></article></li>
+        <ul class="more__list">
+          <li class="reveal"><h3>Сайты</h3><p>Разработка сайтов для бизнеса.</p></li>
+          <li class="reveal"><h3>Программы</h3><p>Внутренние системы и интеграции под задачи компании.</p></li>
+          <li class="reveal"><h3>ИБ</h3><p>Информационная безопасность, проверка защищённости по договору и администрирование сетей.</p></li>
         </ul>
       </div>
     </section>
 
     <!-- ===== 4.10. О создателе ===== -->
-    <section class="section section--alt" id="creator" aria-labelledby="creator-title">
+    <section class="sec" id="creator" aria-labelledby="creator-title" style="padding-top:24px">
       <div class="container creator">
         <div class="photo reveal" role="img" aria-label="Место для фото Германа">[ФОТО ГЕРМАНА]</div>
-        <div class="creator__text reveal">
-          <h2 id="creator-title" style="font-size:clamp(22px,3.2vw,30px)">О создателе</h2>
-          <p>Герман, соавтор Фактума — готового продукта для нудных и цикличных операционных задач.</p>
+        <div class="reveal">
+          <p class="label"><b>09</b>О создателе</p>
+          <h2 id="creator-title">Герман, соавтор Фактума</h2>
+          <p>Готовый продукт для нудных и цикличных операционных задач.</p>
           <p class="muted">[ОПЫТ / ФАКТ О СЕБЕ]</p>
           <a class="creator__link" href="#">[INSTAGRAM]</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== 4.11. Заявка ===== -->
-    <section class="section request" id="request" aria-labelledby="request-title">
+    <!-- ===== 4.11. Заявка (тёмная) ===== -->
+    <section class="sec dark request" id="request" aria-labelledby="request-title">
       <div class="container request__grid">
         <div class="reveal">
+          <p class="label"><b>10</b>Заявка</p>
           <h2 id="request-title">Какая задача у вас самая нудная?</h2>
-          <p style="margin-top:16px;color:var(--muted-on-dark)">Опишите в двух словах — разберём, можно ли отдать её агенту.</p>
-          <p class="form__alt">Или напишите слово «Факт» в Телеграм: <a href="#">[TELEGRAM]</a></p>
+          <p class="request__sub">Опишите в двух словах — разберём, можно ли отдать её агенту.</p>
+          <p class="request__alt">Или напишите слово «Факт» в Телеграм: <a href="#">[TELEGRAM]</a></p>
         </div>
         <div class="reveal">
           <form class="form" id="request-form" novalidate>
@@ -1093,7 +872,7 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
             </div>
             <div class="field">
               <label for="f-task">Задача</label>
-              <textarea id="f-task" name="task" rows="4" aria-describedby="f-task-err" required></textarea>
+              <textarea id="f-task" name="task" rows="3" aria-describedby="f-task-err" required></textarea>
               <p class="field__error" id="f-task-err" role="alert"></p>
             </div>
             <div class="consent">
@@ -1101,9 +880,7 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
               <label for="f-consent">Согласен на обработку персональных данных. <a href="privacy.html">Политика конфиденциальности</a></label>
               <p class="field__error" id="f-consent-err" role="alert"></p>
             </div>
-            <button class="btn btn--primary" type="submit" id="submit-btn">
-              <span class="btn__label">Отправить</span>
-            </button>
+            <button class="btn" type="submit" id="submit-btn"><span class="btn__label">Отправить</span></button>
           </form>
           <div class="done" id="done" hidden tabindex="-1">
             <svg class="mark mark--full mark--onview" viewBox="0 0 100 100" role="img" aria-label="Знак: факт готов"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#F6EEE4"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg>
@@ -1116,11 +893,11 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
   </main>
 
   <!-- ===== 4.12. Подвал ===== -->
-  <footer class="footer" id="contacts">
+  <footer class="footer dark" id="contacts">
     <div class="container">
       <div class="footer__grid">
         <div>
-          <a class="footer__logo" href="#top" aria-label="Фактум — наверх"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTcuNCAxMDAiIHdpZHRoPSIxNTkwIiBoZWlnaHQ9IjQwMCI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LvQvtCz0L7RgtC40L88L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iciIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxNiIgeTE9Ijg0IiB4Mj0iODQiIHkyPSIxNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQjQ1MzJBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDk3NzNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjEzNC43IDM0LjkiIHRyYW5zZm9ybT0icm90YXRlKDM3IDUwIDUwKSIvPjxyZWN0IHg9IjQ1LjUiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg0IiByeD0iNC41IiBmaWxsPSIjRjZFRUU0Ii8+PGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iNyIgZmlsbD0iI0U4QjA0QSIvPjxnIGZpbGw9IiNGNkVFRTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMCA3MC4wMCkgc2NhbGUoMC4wNTcxNCAtMC4wNTcxNCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMCAwKSIgZD0iTTQ1My41NTE3MDE3MTI1NTE1IDQ1LjIyNDE0OTE0MzcyNDI2UTMyMS42MTIwNzQ1NzE4NjIxNCA0NS4yMjQxNDkxNDM3MjQyNiAyMjkuMjA2OTE1MjM5NTQwNDIgODEuMjI0MTQ5MTQzNzI0MjZRMTM2LjgwMTc1NTkwNzIxODczIDExNy4yMjQxNDkxNDM3MjQyNiA4OC4xMDc3OTMxOTMxNDk4IDE4NS40ODI3NjYwOTU4MTYxN1EzOS40MTM4MzA0NzkwODA4NiAyNTMuNzQxMzgzMDQ3OTA4MDcgMzkuNDEzODMwNDc5MDgwODYgMzUxLjI1ODYxNjk1MjA5MTlRMzkuNDEzODMwNDc5MDgwODYgNDQ5LjY0NjU0MjM4MDIyOTggODguMTA3NzkzMTkzMTQ5OCA1MTcuODQwNTA1MDk0Mjk4OFExMzYuODAxNzU1OTA3MjE4NzMgNTg2LjAzNDQ2NzgwODM2NzcgMjI5LjI3MTU2OTQ3NzU2MzQgNjIyLjAzNDQ2NzgwODM2NzdRMzIxLjc0MTM4MzA0NzkwODEgNjU4LjAzNDQ2NzgwODM2NzcgNDUzLjY4MTAxMDE4ODU5NzQ0IDY1OC4wMzQ0Njc4MDgzNjc3UTQ1NS42ODEwMTAxODg1OTc0NCA2NTguMDM0NDY3ODA4MzY3NyA0NjMuMTUwODIzNzU4OTQyMSA2NTguMDM0NDY3ODA4MzY3N1E0NzAuNjIwNjM3MzI5Mjg2OCA2NTguMDM0NDY3ODA4MzY3NyA0NzguMDkwNDUwODk5NjMxNSA2NTguMDM0NDY3ODA4MzY3N1E0ODUuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3NyA0ODYuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3N1E2MTguMjQxMjc0NjU4NTczNiA2NTguMDM0NDY3ODA4MzY3NyA3MDkuOTUyNDcxMjc2ODI2NCA2MjEuOTY5ODEzNTcwMzQ0N1E4MDEuNjYzNjY3ODk1MDc5MSA1ODUuOTA1MTU5MzMyMzIxNyA4NDkuNzkyOTc2MzcxMTI1MSA1MTcuMjc1ODUwODU2Mjc1N1E4OTcuOTIyMjg0ODQ3MTcxIDQ0OC42NDY1NDIzODAyMjk4IDg5Ny45MjIyODQ4NDcxNzEgMzUxLjI1ODYxNjk1MjA5MTlRODk3LjkyMjI4NDg0NzE3MSAyNTQuODcwNjkxNTIzOTU0MDQgODUwLjQyMjI4NDg0NzE3MSAxODYuMTc2NzI4ODA5ODg1MVE4MDIuOTIyMjg0ODQ3MTcxIDExNy40ODI3NjYwOTU4MTYxNyA3MTIuNDA1MDUwOTQyOTg3MSA4MS4zNTM0NTc2MTk3NzAyMVE2MjEuODg3ODE3MDM4ODAzNCA0NS4yMjQxNDkxNDM3MjQyNiA0OTIuNDY1NDIzODAyMjk3ODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDkwLjMzNjExNTMyNjI1MTkgNDUuMjI0MTQ5MTQzNzI0MjYgNDgxLjY3MjMzOTA0MTgzODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDczLjAwODU2Mjc1NzQyNDY3IDQ1LjIyNDE0OTE0MzcyNDI2IDQ2NC40MDk0NDA3MTEwMzQgNDUuMjI0MTQ5MTQzNzI0MjZRNDU1LjgxMDMxODY2NDY0MzQgNDUuMjI0MTQ5MTQzNzI0MjYgNDUzLjU1MTcwMTcxMjU1MTUgNDUuMjI0MTQ5MTQzNzI0MjZaTTQ2Ni43MTU0Nzc5OTY5NjUxIDE0NS45OTEyMjA0NjM5MDYzNlE0NjguODQ0Nzg2NDczMDExIDE0NS45OTEyMjA0NjM5MDYzNiA0NzIuOTI2Njc0NjE1MjE3ODUgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTQ3Ny4wMDg1NjI3NTc0MjQ2NyAxNDUuOTkxMjIwNDYzOTA2MzYgNDc4LjI2NzE3OTcwOTUxNjYgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTU3NC45Mzk2MjcxNDA2ODk0IDE0Ni44NjE5MTE5ODc4NjA0IDY0MC40ODI3NjYwOTU4MTYzIDE2OS45Mzk1MTg3NTEzNTQ4NVE3MDYuMDI1OTA1MDUwOTQzIDE5My4wMTcxMjU1MTQ4NDkzNCA3MzkuMzQ0ODk0ODYyMzQ1NyAyMzguNjI0OTE4NzA3OTk5MTRRNzcyLjY2Mzg4NDY3Mzc0ODIgMjg0LjIzMjcxMTkwMTE0ODk1IDc3Mi42NjM4ODQ2NzM3NDgyIDM1Mi4yNTg2MTY5NTIwOTE5UTc3Mi42NjM4ODQ2NzM3NDgyIDQyMC4yODQ1MjIwMDMwMzQ5IDczOC43ODAyNDA2MjQzMjI2IDQ2NS4zMjc2NjA5NTgxNjE3UTcwNC44OTY1OTY1NzQ4OTcgNTEwLjM3MDc5OTkxMzI4ODUgNjM5Ljg1MzQ1NzYxOTc3MDIgNTMzLjM4Mzc1MjQzODc2UTU3NC44MTAzMTg2NjQ2NDM0IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ4MC4zOTY0ODgxODU1NjI1MyA1NTYuMzk2NzA0OTY0MjMxNVE0NzkuMDA4NTYyNzU3NDI0NjcgNTU2LjM5NjcwNDk2NDIzMTUgNDc0LjA1NTk4MzA5MTI2MzggNTU2LjM5NjcwNDk2NDIzMTVRNDY5LjEwMzQwMzQyNTEwMjk1IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ2Ni43MTU0Nzc5OTY5NjUxIDU1Ni4zOTY3MDQ5NjQyMzE1UTM2Ny42NTUxMDUxMzc2NTQ0NiA1NTYuMzk2NzA0OTY0MjMxNSAzMDAuNDgyNjU3NzA2NDgxNyA1MzMuODgzNzUyNDM4NzZRMjMzLjMxMDIxMDI3NTMwODkyIDUxMS4zNzA3OTk5MTMyODg1IDE5OS40MjY1NjYyMjU4ODM0IDQ2NS44Mjc2NjA5NTgxNjE3UTE2NS41NDI5MjIxNzY0NTc4NCA0MjAuMjg0NTIyMDAzMDM0OSAxNjUuNTQyOTIyMTc2NDU3ODQgMzUxLjI1ODYxNjk1MjA5MTlRMTY1LjU0MjkyMjE3NjQ1Nzg0IDI4Mi4yMzI3MTE5MDExNDg5NSAyMDEuMTIwNTI4OTM5OTUyMyAyMzYuNjI0OTE4NzA3OTk5MTRRMjM2LjY5ODEzNTcwMzQ0Njc4IDE5MS4wMTcxMjU1MTQ4NDkzNCAzMDMuOTk5ODkxNjEwNjY1NSAxNjguNTA0MTcyOTg5Mzc3ODVRMzcxLjMwMTY0NzUxNzg4NDI1IDE0NS45OTEyMjA0NjM5MDYzNiA0NjYuNzE1NDc3OTk2OTY1MSAxNDUuOTkxMjIwNDYzOTA2MzZaTTQwOC45OTE0MzcyNDI1NzUzMyAtMjguMTYzNzc2Mjg0NDEzNjE1VjcyOC4wMzQ0Njc4MDgzNjc3SDUyOS4yMTUzNjk2MDc2MzA2Vi0yOC4xNjM3NzYyODQ0MTM2MTVaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTc3LjAgMCkiIGQ9Ik05LjA5NDg0MDY2NzY3ODMgMC4wIDMyMy44MDE3NTU5MDcyMTg3IDcwMC4wSDQ1Mi4xODk0NjQ1NTY2ODc2TDc2Ny43NjcwNzEzMjAxODIxIDAuMEg2MzEuNzMyODIwMjkwNDgzNUwzNjEuMzI3NTUyNTY4ODI3MjMgNjMwLjY2Mzg4NDY3Mzc0OEg0MTMuMjc1NzQyNDY2OTQxMkwxNDIuODcwNDc0NzQ1Mjg1MDcgMC4wWk0xNTQuNTI1Nzk2NjYxNjA4NSAxNjIuMDUxODEwMTAxODg1OTYgMTg5LjI3NTc0MjQ2Njk0MTI0IDI2NC4xMzc4NzEyMzM0NzA2SDU2Ny4wTDYwMi42MjA2MzczMjkyODY5IDE2Mi4wNTE4MTAxMDE4ODU5NloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzk0LjAgMCkiIGQ9Ik01NjAuNzg0NjMwMzkyMzY5NCAwIDMyNC4wOTQ4NDA2Njc2NzgzIDM0MS4wNjAzNzI4NTkzMTA2MyA0MjkuMzc5MTQ1ODkyMDQ0MiA0MDUuNzg0NDEzNjEzNzAwNCA3MDguMzcwNTgzMTM0NjE5NiAwWk05Ny43OTMxOTMxNDk3OTQwNiAwVjcwMEgyMjUuODI3NDQ0MTc5NDkyNzJWMFpNMTg3LjQzMDk1NTk5MzkzMDE4IDI5NC43OTMxOTMxNDk3OTQwNFY0MDYuNzg0NDEzNjEzNzAwNEg0MjIuODI3NDQ0MTc5NDkyOFYyOTQuNzkzMTkzMTQ5Nzk0MDRaTTQ0MS4wNjAxNTYwODA2NDE2NiAzMzUuNDQ4Mjk4Mjg3NDQ4NSAzMjEuNTc3NjA2NzYzNDk0NSAzNTEuMzUzNDU3NjE5NzcwMiA1NjAuODg4MDMzODE3NDcyMyA3MDBINjk4LjkyMjI4NDg0NzE3MVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTU2LjAgMCkiIGQ9Ik0yNDUuMzc5MzYyNjcwNzEzMiAwVjYyMS45ODI4NzQ0ODUxNTA3TDI3Ni4zNTM0NTc2MTk3NzAyIDU5MC4xMzgwODgwMTIxMzk2SDE0LjI1ODYxNjk1MjA5MTkxNVY3MDBINjA1Ljc1ODUwODU2Mjc1NzVWNTkwLjEzODA4ODAxMjEzOTZIMzQzLjY2MzY2Nzg5NTA3OTEzTDM3My43NjcwNzEzMjAxODIxIDYyMS45ODI4NzQ0ODUxNTA3VjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIxNi4wIDApIiBkPSJNNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDMgMTA4LjQyMjM5MzIzNjUwNTUzIDEwOS44NjE5MTE5ODc4NjA0UTE2My40NTY4NjEwNDQ4NzMyIDkxLjI0OTgzNzQxNTk5ODI2IDIwNS40MjIzOTMyMzY1MDU1IDEwMC4yMzI2MDM1MTE4MTQ0M1EyNDcuMzg3OTI1NDI4MTM3ODYgMTA5LjIxNTM2OTYwNzYzMDYgMjgwLjQ4Mjc2NjA5NTgxNjE1IDE2MS4wMTcxMjU1MTQ4NDkzNEwzMTQuNDgyNzY2MDk1ODE2MTUgMjE0LjI0MTI3NDY1ODU3MzZMMzI2LjY0NjU0MjM4MDIyOTggMjI4LjQwNTA1MDk0Mjk4NzJMNTcxLjQzOTczNTUzMDAyMzkgNzAwSDY5OS4zMTAyMTAyNzUzMDg5TDM5NC44MDE1MzkxMjg1NDk3MyAxMzQuNjg5NTcyOTQ2MDIyMVEzNTcuNTA4NDU0MzY4MDkwMTYgNjQuMzYyMDIwMzc3MTk0ODggMzA2LjkzOTUxODc1MTM1NDg1IDI3LjMxMDMxODY2NDY0MzM5N1EyNTYuMzcwNTgzMTM0NjE5NTUgLTkuNzQxMzgzMDQ3OTA4MDg3IDE5Ny41MjU3OTY2NjE2MDg1IC0xNC4xMjkzMDg0NzYwNDU5NTZRMTM4LjY4MTAxMDE4ODU5NzQ0IC0xOC41MTcyMzM5MDQxODM4MjYgNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDNaTTMyMy42NDY1NDIzODAyMjk4IDExNS42NzI0NDc0MzExNzI3NyAxMi40NDgyOTgyODc0NDg1MTYgNzAwSDE1MC44NzA0NzQ3NDUyODUwN0wzOTUuMDUxNTkzMzIzMjE3IDIxNS45ODI2NTc3MDY0ODE3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NjIuMCAwKSIgZD0iTTk4LjU2OTA0NDAwNjA2OTggMFY3MDBIMjA1LjQ5OTg5MTYxMDY2NTUxTDUxMS42MjA2MzczMjkyODY4IDE4OS4wMTcxMjU1MTQ4NDkzNEg0NTQuODk2NTk2NTc0ODk3MDVMNzU2LjUwMDEwODM4OTMzNDUgNzAwSDg2My40MzA5NTU5OTM5MzAyTDg2NC41NjAyNjQ0Njk5NzYxIDBINzQwLjk4Mjg3NDQ4NTE1MDdMNzM5Ljg1MzU2NjAwOTEwNDcgNTA2LjYwMzcyODU5MzEwNjQ0SDc2Ni4wMTczNDIyOTM1MTg0TDUxMC4zNjIwMjAzNzcxOTQ5IDc5LjU0MzEzODk1NTEyNjhINDUxLjYzNzk3OTYyMjgwNTFMMTkyLjMzNjExNTMyNjI1MTkgNTA2LjYwMzcyODU5MzEwNjQ0SDIyMi4xNDY0MzM5OTA4OTUzVjBaIi8+PC9nPjwvc3ZnPgo=" alt="Фактум" width="136" height="34"></a>
+          <a class="footer__logo" href="#top" aria-label="Фактум — наверх"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTcuNCAxMDAiIHdpZHRoPSIxNTkwIiBoZWlnaHQ9IjQwMCI+PHRpdGxlPtCk0LDQutGC0YPQvCDigJQg0LvQvtCz0L7RgtC40L88L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iciIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxNiIgeTE9Ijg0IiB4Mj0iODQiIHkyPSIxNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQjQ1MzJBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDk3NzNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjEzNC43IDM0LjkiIHRyYW5zZm9ybT0icm90YXRlKDM3IDUwIDUwKSIvPjxyZWN0IHg9IjQ1LjUiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg0IiByeD0iNC41IiBmaWxsPSIjRjZFRUU0Ii8+PGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iNyIgZmlsbD0iI0U4QjA0QSIvPjxnIGZpbGw9IiNGNkVFRTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMCA3MC4wMCkgc2NhbGUoMC4wNTcxNCAtMC4wNTcxNCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMCAwKSIgZD0iTTQ1My41NTE3MDE3MTI1NTE1IDQ1LjIyNDE0OTE0MzcyNDI2UTMyMS42MTIwNzQ1NzE4NjIxNCA0NS4yMjQxNDkxNDM3MjQyNiAyMjkuMjA2OTE1MjM5NTQwNDIgODEuMjI0MTQ5MTQzNzI0MjZRMTM2LjgwMTc1NTkwNzIxODczIDExNy4yMjQxNDkxNDM3MjQyNiA4OC4xMDc3OTMxOTMxNDk4IDE4NS40ODI3NjYwOTU4MTYxN1EzOS40MTM4MzA0NzkwODA4NiAyNTMuNzQxMzgzMDQ3OTA4MDcgMzkuNDEzODMwNDc5MDgwODYgMzUxLjI1ODYxNjk1MjA5MTlRMzkuNDEzODMwNDc5MDgwODYgNDQ5LjY0NjU0MjM4MDIyOTggODguMTA3NzkzMTkzMTQ5OCA1MTcuODQwNTA1MDk0Mjk4OFExMzYuODAxNzU1OTA3MjE4NzMgNTg2LjAzNDQ2NzgwODM2NzcgMjI5LjI3MTU2OTQ3NzU2MzQgNjIyLjAzNDQ2NzgwODM2NzdRMzIxLjc0MTM4MzA0NzkwODEgNjU4LjAzNDQ2NzgwODM2NzcgNDUzLjY4MTAxMDE4ODU5NzQ0IDY1OC4wMzQ0Njc4MDgzNjc3UTQ1NS42ODEwMTAxODg1OTc0NCA2NTguMDM0NDY3ODA4MzY3NyA0NjMuMTUwODIzNzU4OTQyMSA2NTguMDM0NDY3ODA4MzY3N1E0NzAuNjIwNjM3MzI5Mjg2OCA2NTguMDM0NDY3ODA4MzY3NyA0NzguMDkwNDUwODk5NjMxNSA2NTguMDM0NDY3ODA4MzY3N1E0ODUuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3NyA0ODYuNTYwMjY0NDY5OTc2MiA2NTguMDM0NDY3ODA4MzY3N1E2MTguMjQxMjc0NjU4NTczNiA2NTguMDM0NDY3ODA4MzY3NyA3MDkuOTUyNDcxMjc2ODI2NCA2MjEuOTY5ODEzNTcwMzQ0N1E4MDEuNjYzNjY3ODk1MDc5MSA1ODUuOTA1MTU5MzMyMzIxNyA4NDkuNzkyOTc2MzcxMTI1MSA1MTcuMjc1ODUwODU2Mjc1N1E4OTcuOTIyMjg0ODQ3MTcxIDQ0OC42NDY1NDIzODAyMjk4IDg5Ny45MjIyODQ4NDcxNzEgMzUxLjI1ODYxNjk1MjA5MTlRODk3LjkyMjI4NDg0NzE3MSAyNTQuODcwNjkxNTIzOTU0MDQgODUwLjQyMjI4NDg0NzE3MSAxODYuMTc2NzI4ODA5ODg1MVE4MDIuOTIyMjg0ODQ3MTcxIDExNy40ODI3NjYwOTU4MTYxNyA3MTIuNDA1MDUwOTQyOTg3MSA4MS4zNTM0NTc2MTk3NzAyMVE2MjEuODg3ODE3MDM4ODAzNCA0NS4yMjQxNDkxNDM3MjQyNiA0OTIuNDY1NDIzODAyMjk3ODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDkwLjMzNjExNTMyNjI1MTkgNDUuMjI0MTQ5MTQzNzI0MjYgNDgxLjY3MjMzOTA0MTgzODMgNDUuMjI0MTQ5MTQzNzI0MjZRNDczLjAwODU2Mjc1NzQyNDY3IDQ1LjIyNDE0OTE0MzcyNDI2IDQ2NC40MDk0NDA3MTEwMzQgNDUuMjI0MTQ5MTQzNzI0MjZRNDU1LjgxMDMxODY2NDY0MzQgNDUuMjI0MTQ5MTQzNzI0MjYgNDUzLjU1MTcwMTcxMjU1MTUgNDUuMjI0MTQ5MTQzNzI0MjZaTTQ2Ni43MTU0Nzc5OTY5NjUxIDE0NS45OTEyMjA0NjM5MDYzNlE0NjguODQ0Nzg2NDczMDExIDE0NS45OTEyMjA0NjM5MDYzNiA0NzIuOTI2Njc0NjE1MjE3ODUgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTQ3Ny4wMDg1NjI3NTc0MjQ2NyAxNDUuOTkxMjIwNDYzOTA2MzYgNDc4LjI2NzE3OTcwOTUxNjYgMTQ1Ljk5MTIyMDQ2MzkwNjM2UTU3NC45Mzk2MjcxNDA2ODk0IDE0Ni44NjE5MTE5ODc4NjA0IDY0MC40ODI3NjYwOTU4MTYzIDE2OS45Mzk1MTg3NTEzNTQ4NVE3MDYuMDI1OTA1MDUwOTQzIDE5My4wMTcxMjU1MTQ4NDkzNCA3MzkuMzQ0ODk0ODYyMzQ1NyAyMzguNjI0OTE4NzA3OTk5MTRRNzcyLjY2Mzg4NDY3Mzc0ODIgMjg0LjIzMjcxMTkwMTE0ODk1IDc3Mi42NjM4ODQ2NzM3NDgyIDM1Mi4yNTg2MTY5NTIwOTE5UTc3Mi42NjM4ODQ2NzM3NDgyIDQyMC4yODQ1MjIwMDMwMzQ5IDczOC43ODAyNDA2MjQzMjI2IDQ2NS4zMjc2NjA5NTgxNjE3UTcwNC44OTY1OTY1NzQ4OTcgNTEwLjM3MDc5OTkxMzI4ODUgNjM5Ljg1MzQ1NzYxOTc3MDIgNTMzLjM4Mzc1MjQzODc2UTU3NC44MTAzMTg2NjQ2NDM0IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ4MC4zOTY0ODgxODU1NjI1MyA1NTYuMzk2NzA0OTY0MjMxNVE0NzkuMDA4NTYyNzU3NDI0NjcgNTU2LjM5NjcwNDk2NDIzMTUgNDc0LjA1NTk4MzA5MTI2MzggNTU2LjM5NjcwNDk2NDIzMTVRNDY5LjEwMzQwMzQyNTEwMjk1IDU1Ni4zOTY3MDQ5NjQyMzE1IDQ2Ni43MTU0Nzc5OTY5NjUxIDU1Ni4zOTY3MDQ5NjQyMzE1UTM2Ny42NTUxMDUxMzc2NTQ0NiA1NTYuMzk2NzA0OTY0MjMxNSAzMDAuNDgyNjU3NzA2NDgxNyA1MzMuODgzNzUyNDM4NzZRMjMzLjMxMDIxMDI3NTMwODkyIDUxMS4zNzA3OTk5MTMyODg1IDE5OS40MjY1NjYyMjU4ODM0IDQ2NS44Mjc2NjA5NTgxNjE3UTE2NS41NDI5MjIxNzY0NTc4NCA0MjAuMjg0NTIyMDAzMDM0OSAxNjUuNTQyOTIyMTc2NDU3ODQgMzUxLjI1ODYxNjk1MjA5MTlRMTY1LjU0MjkyMjE3NjQ1Nzg0IDI4Mi4yMzI3MTE5MDExNDg5NSAyMDEuMTIwNTI4OTM5OTUyMyAyMzYuNjI0OTE4NzA3OTk5MTRRMjM2LjY5ODEzNTcwMzQ0Njc4IDE5MS4wMTcxMjU1MTQ4NDkzNCAzMDMuOTk5ODkxNjEwNjY1NSAxNjguNTA0MTcyOTg5Mzc3ODVRMzcxLjMwMTY0NzUxNzg4NDI1IDE0NS45OTEyMjA0NjM5MDYzNiA0NjYuNzE1NDc3OTk2OTY1MSAxNDUuOTkxMjIwNDYzOTA2MzZaTTQwOC45OTE0MzcyNDI1NzUzMyAtMjguMTYzNzc2Mjg0NDEzNjE1VjcyOC4wMzQ0Njc4MDgzNjc3SDUyOS4yMTUzNjk2MDc2MzA2Vi0yOC4xNjM3NzYyODQ0MTM2MTVaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTc3LjAgMCkiIGQ9Ik05LjA5NDg0MDY2NzY3ODMgMC4wIDMyMy44MDE3NTU5MDcyMTg3IDcwMC4wSDQ1Mi4xODk0NjQ1NTY2ODc2TDc2Ny43NjcwNzEzMjAxODIxIDAuMEg2MzEuNzMyODIwMjkwNDgzNUwzNjEuMzI3NTUyNTY4ODI3MjMgNjMwLjY2Mzg4NDY3Mzc0OEg0MTMuMjc1NzQyNDY2OTQxMkwxNDIuODcwNDc0NzQ1Mjg1MDcgMC4wWk0xNTQuNTI1Nzk2NjYxNjA4NSAxNjIuMDUxODEwMTAxODg1OTYgMTg5LjI3NTc0MjQ2Njk0MTI0IDI2NC4xMzc4NzEyMzM0NzA2SDU2Ny4wTDYwMi42MjA2MzczMjkyODY5IDE2Mi4wNTE4MTAxMDE4ODU5NloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzk0LjAgMCkiIGQ9Ik01NjAuNzg0NjMwMzkyMzY5NCAwIDMyNC4wOTQ4NDA2Njc2NzgzIDM0MS4wNjAzNzI4NTkzMTA2MyA0MjkuMzc5MTQ1ODkyMDQ0MiA0MDUuNzg0NDEzNjEzNzAwNCA3MDguMzcwNTgzMTM0NjE5NiAwWk05Ny43OTMxOTMxNDk3OTQwNiAwVjcwMEgyMjUuODI3NDQ0MTc5NDkyNzJWMFpNMTg3LjQzMDk1NTk5MzkzMDE4IDI5NC43OTMxOTMxNDk3OTQwNFY0MDYuNzg0NDEzNjEzNzAwNEg0MjIuODI3NDQ0MTc5NDkyOFYyOTQuNzkzMTkzMTQ5Nzk0MDRaTTQ0MS4wNjAxNTYwODA2NDE2NiAzMzUuNDQ4Mjk4Mjg3NDQ4NSAzMjEuNTc3NjA2NzYzNDk0NSAzNTEuMzUzNDU3NjE5NzcwMiA1NjAuODg4MDMzODE3NDcyMyA3MDBINjk4LjkyMjI4NDg0NzE3MVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTU2LjAgMCkiIGQ9Ik0yNDUuMzc5MzYyNjcwNzEzMiAwVjYyMS45ODI4NzQ0ODUxNTA3TDI3Ni4zNTM0NTc2MTk3NzAyIDU5MC4xMzgwODgwMTIxMzk2SDE0LjI1ODYxNjk1MjA5MTkxNVY3MDBINjA1Ljc1ODUwODU2Mjc1NzVWNTkwLjEzODA4ODAxMjEzOTZIMzQzLjY2MzY2Nzg5NTA3OTEzTDM3My43NjcwNzEzMjAxODIxIDYyMS45ODI4NzQ0ODUxNTA3VjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIxNi4wIDApIiBkPSJNNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDMgMTA4LjQyMjM5MzIzNjUwNTUzIDEwOS44NjE5MTE5ODc4NjA0UTE2My40NTY4NjEwNDQ4NzMyIDkxLjI0OTgzNzQxNTk5ODI2IDIwNS40MjIzOTMyMzY1MDU1IDEwMC4yMzI2MDM1MTE4MTQ0M1EyNDcuMzg3OTI1NDI4MTM3ODYgMTA5LjIxNTM2OTYwNzYzMDYgMjgwLjQ4Mjc2NjA5NTgxNjE1IDE2MS4wMTcxMjU1MTQ4NDkzNEwzMTQuNDgyNzY2MDk1ODE2MTUgMjE0LjI0MTI3NDY1ODU3MzZMMzI2LjY0NjU0MjM4MDIyOTggMjI4LjQwNTA1MDk0Mjk4NzJMNTcxLjQzOTczNTUzMDAyMzkgNzAwSDY5OS4zMTAyMTAyNzUzMDg5TDM5NC44MDE1MzkxMjg1NDk3MyAxMzQuNjg5NTcyOTQ2MDIyMVEzNTcuNTA4NDU0MzY4MDkwMTYgNjQuMzYyMDIwMzc3MTk0ODggMzA2LjkzOTUxODc1MTM1NDg1IDI3LjMxMDMxODY2NDY0MzM5N1EyNTYuMzcwNTgzMTM0NjE5NTUgLTkuNzQxMzgzMDQ3OTA4MDg3IDE5Ny41MjU3OTY2NjE2MDg1IC0xNC4xMjkzMDg0NzYwNDU5NTZRMTM4LjY4MTAxMDE4ODU5NzQ0IC0xOC41MTcyMzM5MDQxODM4MjYgNzYuMDYwMzcyODU5MzEwNjUgNy43NzU4NTA4NTYyNzU3NDNaTTMyMy42NDY1NDIzODAyMjk4IDExNS42NzI0NDc0MzExNzI3NyAxMi40NDgyOTgyODc0NDg1MTYgNzAwSDE1MC44NzA0NzQ3NDUyODUwN0wzOTUuMDUxNTkzMzIzMjE3IDIxNS45ODI2NTc3MDY0ODE3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NjIuMCAwKSIgZD0iTTk4LjU2OTA0NDAwNjA2OTggMFY3MDBIMjA1LjQ5OTg5MTYxMDY2NTUxTDUxMS42MjA2MzczMjkyODY4IDE4OS4wMTcxMjU1MTQ4NDkzNEg0NTQuODk2NTk2NTc0ODk3MDVMNzU2LjUwMDEwODM4OTMzNDUgNzAwSDg2My40MzA5NTU5OTM5MzAyTDg2NC41NjAyNjQ0Njk5NzYxIDBINzQwLjk4Mjg3NDQ4NTE1MDdMNzM5Ljg1MzU2NjAwOTEwNDcgNTA2LjYwMzcyODU5MzEwNjQ0SDc2Ni4wMTczNDIyOTM1MTg0TDUxMC4zNjIwMjAzNzcxOTQ5IDc5LjU0MzEzODk1NTEyNjhINDUxLjYzNzk3OTYyMjgwNTFMMTkyLjMzNjExNTMyNjI1MTkgNTA2LjYwMzcyODU5MzEwNjQ0SDIyMi4xNDY0MzM5OTA4OTUzVjBaIi8+PC9nPjwvc3ZnPgo=" alt="Фактум" width="128" height="32"></a>
           <p class="footer__slogan">Задачи — агентам, факты — вам.</p>
         </div>
         <div>
@@ -1149,39 +926,107 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
     </div>
   </footer>
 
+  <!-- Нижняя панель на телефоне -->
+  <div class="mbar" id="mbar">
+    <a class="btn btn--ghost" href="#">[TELEGRAM]</a>
+    <a class="btn" href="#request">Разобрать задачу</a>
+  </div>
+
   <script>
 /* ==========================================================================
    Фактум — скрипты макета
-   Меню, появление секций, проверка формы. Без библиотек.
+   Шапка и меню, главы первого экрана, появление блоков, форма. Без библиотек.
    ========================================================================== */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- Шапка: плотнее при прокрутке ---------- */
+  var header = $('#header');
+  function onScrollHeader() { if (header) header.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
 
   /* ---------- Мобильное меню ---------- */
-  var burger = document.querySelector('.burger');
-  var nav = document.getElementById('site-nav');
+  var burger = $('.burger');
+  var nav = $('#site-nav');
   if (burger && nav) {
     var setMenu = function (open) {
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       nav.classList.toggle('is-open', open);
     };
-    burger.addEventListener('click', function () {
-      setMenu(burger.getAttribute('aria-expanded') !== 'true');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setMenu(false);
-    });
-    window.matchMedia('(min-width: 900px)').addEventListener('change', function () { setMenu(false); });
+    burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.matchMedia('(min-width: 960px)').addEventListener('change', function () { setMenu(false); });
   }
 
-  /* ---------- Появление секций и знаков при попадании в окно ---------- */
-  var targets = document.querySelectorAll('.reveal, [data-notice], .mark--onview');
+  /* ---------- Первый экран: главы «задача → цикл → факт» по прокрутке ---------- */
+  var hero = $('#top');
+  var stage = $('#stage');
+  var heroMark = stage ? stage.querySelector('.mark') : null;
+  var status = $('#stage-status');
+  var chapterText = $('#chapter-text');
+  var progress = $('#hero-progress');
+  var chapterBtns = $$('.chapters button');
+  var CHAPTERS = [
+    { mark: 'mark--axis', state: 'idle', status: 'агент ждёт задачу', text: 'Вы один раз объясняете, что и как проверять.' },
+    { mark: 'mark--work', state: 'work', status: 'агент работает · цикл', text: 'Агент каждый день сам сверяет данные по вашим правилам.' },
+    { mark: '', state: 'done', status: 'факт готов · 08:30', text: 'Вам приходит короткое сообщение с чеками и фото.' }
+  ];
+
+  if (hero && heroMark && !reduceMotion) {
+    var current = -1;
+    var swapTimer = 0;
+    var setChapter = function (i) {
+      if (i === current) return;
+      current = i;
+      var c = CHAPTERS[i];
+      heroMark.classList.remove('mark--axis', 'mark--work', 'play');
+      if (c.mark) heroMark.classList.add(c.mark);
+      if (i === 2) { void heroMark.getBoundingClientRect(); heroMark.classList.add('play'); }
+      stage.classList.toggle('done', i === 2);
+      status.dataset.state = c.state;
+      status.querySelector('span').textContent = c.status;
+      chapterBtns.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+      chapterText.classList.add('swap');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(function () { chapterText.textContent = c.text; chapterText.classList.remove('swap'); }, 220);
+      if (i === 2) {
+        var n = stage.querySelector('[data-notice]');
+        if (n) n.classList.add('in');
+      }
+    };
+    var updateHero = function () {
+      var r = hero.getBoundingClientRect();
+      var total = Math.max(r.height - window.innerHeight, 1);
+      var p = Math.min(Math.max(-r.top / total, 0), 1);
+      progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      setChapter(Math.min(2, Math.floor(p * 3)));
+    };
+    window.addEventListener('scroll', updateHero, { passive: true });
+    window.addEventListener('resize', updateHero);
+    updateHero();
+    chapterBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = hero.getBoundingClientRect();
+        var total = r.height - window.innerHeight;
+        var y = window.scrollY + r.top + (Number(b.dataset.i) + 0.2) * total / 3;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+  } else if (stage) {
+    /* Без анимации: сразу финальное состояние */
+    stage.classList.add('done');
+    chapterBtns.forEach(function (b) { b.disabled = true; });
+  }
+
+  /* ---------- Появление блоков при попадании в окно ---------- */
+  var targets = $$('.reveal, [data-notice], [data-console], .mark--onview');
   function show(el) {
     if (el.classList.contains('mark--onview')) el.classList.add('play');
     else el.classList.add('in');
@@ -1191,21 +1036,27 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          show(entry.target);
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.18, rootMargin: '0px 0px -5% 0px' });
+    targets.forEach(function (el) {
+      if (el.closest('#stage')) return; /* знак первого экрана ведут главы */
+      io.observe(el);
+    });
+  }
+
+  /* ---------- Нижняя панель на телефоне прячется у формы ---------- */
+  var mbar = $('#mbar');
+  var req = $('#request');
+  if (mbar && req && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { mbar.classList.toggle('off', e[0].isIntersecting); }, { threshold: 0.1 }).observe(req);
   }
 
   /* ---------- Форма заявки ---------- */
-  var form = document.getElementById('request-form');
+  var form = $('#request-form');
   if (!form) return;
-
-  var done = document.getElementById('done');
-  var btn = document.getElementById('submit-btn');
+  var done = $('#done');
+  var btn = $('#submit-btn');
   var label = btn.querySelector('.btn__label');
 
   var rules = [
@@ -1215,7 +1066,6 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
     { id: 'f-task', msg: 'Опишите задачу в двух словах', ok: function (el) { return el.value.trim().length > 4; } },
     { id: 'f-consent', msg: 'Нужно согласие на обработку персональных данных', ok: function (el) { return el.checked; } }
   ];
-
   function check(rule) {
     var el = document.getElementById(rule.id);
     var err = document.getElementById(rule.id + '-err');
@@ -1224,29 +1074,24 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
     err.textContent = valid ? '' : rule.msg;
     return valid;
   }
-
   rules.forEach(function (rule) {
     var el = document.getElementById(rule.id);
     var evt = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'blur';
     el.addEventListener(evt, function () { check(rule); });
-    el.addEventListener('input', function () {
-      if (el.getAttribute('aria-invalid') === 'true') check(rule);
-    });
+    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(rule); });
   });
 
   function workMark() {
     return '<svg class="mark mark--work mark--spin-fast" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g>' +
-      '<rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#F6EEE4"/>' +
+      '<g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="#FFF7F0" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g>' +
+      '<rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#FFF7F0"/>' +
       '<circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg>';
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var firstBad = null;
-    rules.forEach(function (rule) {
-      if (!check(rule) && !firstBad) firstBad = document.getElementById(rule.id);
-    });
+    rules.forEach(function (rule) { if (!check(rule) && !firstBad) firstBad = document.getElementById(rule.id); });
     if (firstBad) { firstBad.focus(); return; }
 
     /* Статус «агент работает»: вращающееся кольцо на кнопке */
@@ -1264,8 +1109,8 @@ h1 { font-size: clamp(34px, 5.6vw, 60px); }
   function showDone() {
     form.hidden = true;
     done.hidden = false;
-    var mark = done.querySelector('.mark');
-    requestAnimationFrame(function () { mark.classList.add('play'); });
+    var m = done.querySelector('.mark');
+    requestAnimationFrame(function () { m.classList.add('play'); });
     done.focus();
   }
 })();
