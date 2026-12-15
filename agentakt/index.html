@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru" class="nojs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>АгентАкт — прототип: разбор процесса по деталям</title>
+  <meta name="description" content="АгентАкт: ИИ-агенты берут на себя нудные задачи и приносят вам готовый факт. Прототип блока: один день агента, разобранный на детали.">
+  <meta name="theme-color" content="#1C1612">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;700&display=swap">
+  <style>
+    :root {
+      --dark: #1C1612; --card: #2A211B; --paper: #F6EEE4; --muted: #CDBBA6;
+      --t1: #B4532A; --t2: #D9773F; --honey: #E8B04A;
+      --line: rgba(246, 238, 228, .14); --line2: rgba(246, 238, 228, .3);
+      --f-head: "Montserrat", "Segoe UI", Arial, sans-serif;
+      --f-body: "Inter", "Segoe UI", Arial, sans-serif;
+      --f-mono: "JetBrains Mono", Consolas, monospace;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--dark); color: var(--paper); font: 400 16px/1.6 var(--f-body); overflow-x: hidden; }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- шапка ---------- */
+    .top { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; pointer-events: none; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--paper); font: 600 15px/1 var(--f-head); letter-spacing: .14em; pointer-events: auto; }
+    .brand svg { width: 34px; height: 34px; }
+    .brand b { color: var(--honey); font-weight: 600; }
+    .tag { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(28, 22, 18, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+    /* ---------- первый экран ---------- */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 90px 20px 70px; }
+    #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 50% 48%, rgba(232, 176, 74, .12), transparent 70%); }
+    .hero__in { position: relative; z-index: 2; max-width: 880px; }
+    .hero__mark { width: clamp(120px, 26vw, 200px); margin: 0 auto 22px; display: block; }
+    .hero h1 { font: 700 clamp(34px, 7.2vw, 78px)/1.02 var(--f-head); letter-spacing: -0.035em; text-wrap: balance; }
+    .hero h1 em { font-style: normal; color: var(--honey); }
+    .hero p { margin: 22px auto 0; max-width: 560px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; min-height: 54px; padding: 14px 28px; border: 0; border-radius: 999px; background: #B4532A; color: #FFF7F0; font: 600 15px/1.2 var(--f-body); text-decoration: none; position: relative; overflow: hidden; transition: background-color .25s; }
+    .btn:hover { background: #94421F; }
+    .btn svg { width: 16px; height: 16px; animation: nudge 1.8s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: translateY(4px); } }
+    .hero__hint { position: absolute; z-index: 2; bottom: 22px; left: 0; right: 0; font: 500 11px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .8; }
+
+    /* ---------- разбор: общая сцена ---------- */
+    .explode { position: relative; height: 900vh; background: var(--dark); }
+    .stage {
+      position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+      display: grid; grid-template-rows: minmax(0, 1fr) auto;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 38%, rgba(180, 83, 42, .16), transparent 70%),
+        var(--dark);
+    }
+    .stage__svg { width: 100%; height: 100%; display: block; }
+    .panel { position: relative; z-index: 3; padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(28, 22, 18, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .panel__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .panel__head b { color: var(--honey); font-weight: 500; }
+    .panel__body { margin-top: 12px; min-height: 120px; }
+    .panel h2 { font: 700 clamp(24px, 3.2vw, 40px)/1.08 var(--f-head); letter-spacing: -0.025em; }
+    .panel p { margin-top: 10px; color: var(--muted); font-size: 15.5px; max-width: 34em; }
+    .chip { display: inline-block; margin-top: 12px; padding: 6px 11px; border: 1px solid var(--line2); border-radius: 999px; font: 500 11px/1 var(--f-mono); color: var(--honey); letter-spacing: .06em; }
+    .swap { animation: swap .55s var(--ease); }
+    @keyframes swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .panel__nav { margin-top: 14px; display: flex; align-items: center; gap: 12px; }
+    .ticks { display: flex; gap: 6px; flex: 1; }
+    .ticks button { flex: 1; height: 28px; padding: 0; border: 0; background: transparent; position: relative; }
+    .ticks button::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--line2); transition: background-color .3s, transform .3s; }
+    .ticks button.on::before { background: var(--t2); }
+    .ticks button.cur::before { background: var(--honey); transform: scaleY(1.6); }
+    .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; display: grid; place-items: center; transition: background-color .25s, border-color .25s; }
+    .arrow:hover { background: var(--card); border-color: var(--honey); }
+    .arrow svg { width: 16px; height: 16px; }
+    .tg { margin-top: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; max-width: 360px; font-size: 14.5px; }
+    .tg small { display: block; font: 500 10.5px var(--f-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .tg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--honey); margin-right: 8px; box-shadow: 0 0 10px rgba(232, 176, 74, .7); }
+
+    /* узлы схемы */
+    .grid-l { stroke: rgba(246, 238, 228, .05); stroke-width: 1; }
+    .spoke { stroke: var(--line2); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0; }
+    .link { stroke: rgba(246, 238, 228, .22); stroke-width: 1.5; fill: none; }
+    .link.done { stroke: var(--t2); stroke-width: 2; }
+    .nd-bg { fill: #231B16; stroke: rgba(246, 238, 228, .28); stroke-width: 1.5; transition: stroke .3s, fill .3s; }
+    .node.act .nd-bg { stroke: var(--honey); fill: #33261C; }
+    .node.done .nd-bg { stroke: var(--t2); }
+    .nd-n { font: 500 10px var(--f-mono); fill: var(--muted); text-anchor: middle; }
+    .node.act .nd-n { fill: var(--honey); }
+    .ic { fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hn { fill: var(--honey); }
+    .hn-s { fill: none; stroke: var(--honey); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .node [class*="a-"], .node .a-draw { transform-box: fill-box; transform-origin: center; }
+    .a-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .node.act .a-fall { animation: fall 1.4s linear infinite; }
+    .node.act .a-slide { animation: slide 1.8s ease-in-out infinite; }
+    .node.act .a-blink { animation: blink 1.1s ease-in-out infinite; }
+    .node.act .a-k1 { animation: k1 2s ease-in-out infinite; }
+    .node.act .a-k2 { animation: k2 2s ease-in-out infinite; }
+    .node.act .a-spin { animation: spin 1.8s linear infinite; }
+    .node.act .a-draw { animation: draw 1.8s ease-in-out infinite; }
+    .node.act .a-pulse { animation: pulse 1.4s ease-in-out infinite; }
+    .node.act .a-fly { animation: fly 1.8s ease-in-out infinite; }
+    @keyframes fall { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+    @keyframes slide { 0% { transform: translateX(-6px); opacity: 0; } 40%, 70% { opacity: 1; } 100% { transform: translateX(18px); opacity: 0; } }
+    @keyframes blink { 50% { opacity: .15; } }
+    @keyframes k1 { 50% { transform: translateX(10px); } }
+    @keyframes k2 { 50% { transform: translateX(-10px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes draw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+    @keyframes pulse { 50% { transform: scale(1.6); } }
+    @keyframes fly { 0% { transform: translate(-6px, 5px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translate(8px, -6px); opacity: 0; } }
+
+    /* вариант без анимации и без JS */
+    .fallback { display: none; max-width: 760px; margin: 0 auto; padding: 60px 20px; counter-reset: s; list-style: none; }
+    .fallback li { counter-increment: s; padding: 18px 0; border-top: 1px solid var(--line); }
+    .fallback li::before { content: counter(s, decimal-leading-zero); font: 500 12px var(--f-mono); color: var(--honey); margin-right: 12px; }
+    .fallback strong { font: 700 20px var(--f-head); }
+    .fallback span { display: block; color: var(--muted); margin-top: 4px; }
+    .nojs .explode { height: auto; } .nojs .stage { display: none; } .nojs .fallback { display: block; }
+    .outro { padding: 90px 20px 110px; text-align: center; }
+    .outro h2 { font: 700 clamp(28px, 5vw, 54px)/1.08 var(--f-head); letter-spacing: -0.03em; max-width: 14em; margin: 0 auto; }
+    .outro p { margin-top: 14px; color: var(--muted); }
+
+    @media (min-width: 900px) {
+      .top { padding: 20px 34px; }
+      .stage { grid-template-rows: none; grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr); }
+      .panel { border-top: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: 90px 40px 40px; background: rgba(28, 22, 18, .55); }
+      .panel__body { min-height: 200px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .explode { height: auto; } .stage { display: none; } .fallback { display: block; }
+      .btn svg { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- общий градиент для кольца знака -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4532A"/><stop offset="1" stop-color="#D9773F"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#E8B04A" stop-opacity=".55"/><stop offset="1" stop-color="#E8B04A" stop-opacity="0"/></radialGradient>
+  </defs></svg>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="АгентАкт — на главную">
+      <svg viewBox="328 253 424 424" aria-hidden="true"><circle cx="540" cy="465" r="182" fill="none" stroke="url(#ring)" stroke-width="60"/><rect x="692" y="253" width="60" height="424" rx="30" fill="#F6EEE4"/><circle cx="540" cy="465" r="50" fill="#E8B04A"/></svg>
+      <span>АГЕНТ<b>АКТ</b></span>
+    </a>
+    <span class="tag">прототип</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="hero__in">
+        <svg class="hero__mark" viewBox="328 253 424 424" role="img" aria-label="Знак АгентАкт: кольцо, ось и медовая точка">
+          <circle cx="540" cy="465" r="120" fill="url(#glow)"/>
+          <circle cx="540" cy="465" r="182" fill="none" stroke="url(#ring)" stroke-width="60"/>
+          <rect x="692" y="253" width="60" height="424" rx="30" fill="#F6EEE4"/>
+          <circle cx="540" cy="465" r="50" fill="#E8B04A"/>
+        </svg>
+        <h1>Задачи — агентам, <em>факты — вам</em></h1>
+        <p>ИИ-агенты берут на себя нудные и цикличные задачи и каждый день приносят готовый факт с доказательством.</p>
+        <a class="btn" href="#explode">Разобрать один день агента <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></a>
+      </div>
+      <div class="hero__hint">Прокрутите вниз</div>
+    </section>
+
+    <section class="explode" id="explode" aria-labelledby="ex-title">
+      <h2 id="ex-title" class="sr">Разбор процесса «Касса и банк» по деталям</h2>
+      <div class="stage" id="stage">
+        <svg class="stage__svg" id="svg" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        <div class="panel" role="region" aria-live="polite" aria-label="Описание шага">
+          <div class="panel__head"><span>Разбор · Касса и банк</span><b id="pn-num">00 / 10</b></div>
+          <div class="panel__body" id="pn-body">
+            <h2 id="pn-title">Один день агента</h2>
+            <p id="pn-text">Прокрутите вниз: механизм разойдётся на детали, и вы увидите, из чего собран факт.</p>
+            <span class="chip" id="pn-chip">собранный механизм</span>
+            <div class="tg" id="pn-fact" hidden><small>Телеграм · 08:30 · пример</small><i></i>Касса и банк сошлись.</div>
+          </div>
+          <div class="panel__nav">
+            <button class="arrow" id="prev" aria-label="Предыдущий шаг"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+            <div class="ticks" id="ticks"></div>
+            <button class="arrow" id="next" aria-label="Следующий шаг"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <ol class="fallback" aria-label="Из чего состоит процесс «Касса и банк»">
+        <li><strong>Касса</strong><span>Данные о продажах за день из вашей кассовой системы.</span></li>
+        <li><strong>Банк</strong><span>Поступления из банковской выписки за тот же день.</span></li>
+        <li><strong>Доступ только на чтение</strong><span>Агент смотрит данные и ничего не меняет в ваших системах.</span></li>
+        <li><strong>Ваши правила</strong><span>Вы один раз объясняете, что считать расхождением.</span></li>
+        <li><strong>Ядро агента</strong><span>Каждый день по расписанию агент проходит свой круг без напоминаний.</span></li>
+        <li><strong>Сверка</strong><span>Продажи и поступления сопоставляются, что не сошлось, подсвечивается.</span></li>
+        <li><strong>Доказательства</strong><span>К каждому расхождению прикрепляются чек и фото.</span></li>
+        <li><strong>Факт</strong><span>Из деталей собирается короткое итоговое сообщение.</span></li>
+        <li><strong>Доставка</strong><span>Сообщение приходит вам в Телеграм.</span></li>
+        <li><strong>Решает человек</strong><span>Вы принимаете решение. Агент приносит факты, не выводы.</span></li>
+      </ol>
+    </section>
+
+    <section class="outro">
+      <h2>Какая задача у вас самая нудная?</h2>
+      <p>[Здесь будет заявка. Это прототип одного блока.]</p>
+    </section>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.remove('nojs');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var qs = new URLSearchParams(location.search);
+  var debugP = qs.has('p') ? parseFloat(qs.get('p')) : null;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ================= фон из частиц на первом экране ================= */
+  var cv = $('#fx');
+  if (cv && !reduce && debugP === null) {
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pts = [], mouse = { x: -999, y: -999 }, visible = true, running = false, frames = 0, tPrev = 0, slow = 0, reduced = false;
+    var link = 110;
+    var resize = function () {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, W * H / 14000)); link = W < 600 ? 80 : 115;
+      if (reduced) n = Math.round(n / 2);
+      pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.4 + .6 });
+    };
+    var draw = function (t) {
+      if (!running) return;
+      var dt = t - tPrev; tPrev = t; frames++;
+      if (frames > 40 && frames < 100) { slow += dt > 26 ? 1 : 0; }
+      if (frames === 100 && slow > 30 && !reduced) { reduced = true; resize(); }
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14000) { var f = (1 - d2 / 14000) * .6; p.vx += dx / Math.sqrt(d2 + 1) * f * .08; p.vy += dy / Math.sqrt(d2 + 1) * f * .08; }
+        p.vx *= .99; p.vy *= .99; p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.fillStyle = 'rgba(232,176,74,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], ax = p.x - q.x, ay = p.y - q.y, dd = ax * ax + ay * ay;
+          if (dd < link * link) { ctx.strokeStyle = 'rgba(217,119,63,' + (0.28 * (1 - Math.sqrt(dd) / link)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    var start = function () { if (!running && visible && !document.hidden) { running = true; tPrev = performance.now(); requestAnimationFrame(draw); } };
+    var stop = function () { running = false; };
+    resize(); window.addEventListener('resize', resize);
+    var hero = $('#hero');
+    hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  }
+
+  /* ================= разбор процесса ================= */
+  var section = $('#explode'), stage = $('#stage'), svg = $('#svg');
+  if (!section || !svg || reduce) return;
+
+  var M = [
+    { t: 'Касса', d: 'Данные о продажах за день из вашей кассовой системы.', s: 'источник' },
+    { t: 'Банк', d: 'Поступления из банковской выписки за тот же день.', s: 'источник' },
+    { t: 'Доступ только на чтение', d: 'Агент смотрит данные и ничего не меняет в ваших системах.', s: 'безопасность' },
+    { t: 'Ваши правила', d: 'Вы один раз объясняете, что считать расхождением. Пороги: [ЗНАЧЕНИЕ].', s: 'настройка' },
+    { t: 'Ядро агента', d: 'Каждый день по расписанию агент проходит свой круг, без напоминаний.', s: 'агент работает' },
+    { t: 'Сверка', d: 'Продажи и поступления сопоставляются. Что не сошлось, подсвечивается.', s: 'агент работает' },
+    { t: 'Доказательства', d: 'К каждому расхождению прикрепляются чек и фото.', s: 'с доказательством' },
+    { t: 'Факт', d: 'Из деталей собирается короткое итоговое сообщение.', s: 'факт готов' },
+    { t: 'Доставка', d: 'Сообщение приходит вам в Телеграм.', s: 'доставлено' },
+    { t: 'Решает человек', d: 'Вы принимаете решение. Агент приносит факты, не выводы.', s: 'решаете вы' }
+  ];
+  var ICONS = [
+    '<rect x="-13" y="-3" width="26" height="15" rx="3" class="ic"/><path d="M-8 -3V-9H8V-3" class="ic"/><g class="a-fall"><circle cx="-6" cy="-14" r="1.8" class="hn"/><circle cx="0" cy="-16" r="1.8" class="hn"/><circle cx="6" cy="-14" r="1.8" class="hn"/></g>',
+    '<path d="M-13 -4 0 -12 13 -4Z" class="ic"/><path d="M-9 -1V9M0 -1V9M9 -1V9M-13 12H13" class="ic"/><rect class="hn a-slide" x="-14" y="14" width="10" height="3" rx="1.5"/>',
+    '<rect x="-10" y="-2" width="20" height="15" rx="3" class="ic"/><path d="M-6 -2V-7A6 6 0 0 1 6 -7V-2" class="ic"/><circle r="2.3" cy="5.5" class="hn a-blink"/>',
+    '<path d="M-13 -7H13M-13 7H13" class="ic"/><circle class="hn a-k1" cx="-5" cy="-7" r="3.4"/><circle class="hn a-k2" cx="5" cy="7" r="3.4"/>',
+    '<circle r="11" class="ic a-spin" stroke-dasharray="52 17"/><circle r="3.6" class="hn"/>',
+    '<g class="ic" style="fill:var(--paper);stroke:none"><circle cx="-10" cy="-9" r="2.3"/><circle cx="-10" cy="0" r="2.3"/><circle cx="-10" cy="9" r="2.3"/><circle cx="10" cy="-9" r="2.3"/><circle cx="10" cy="0" r="2.3"/><circle cx="10" cy="9" r="2.3"/></g><path class="hn-s a-draw" d="M-7 -9H7M-7 0H7M-7 9H7" pathLength="1"/>',
+    '<path d="M-9 -13H3L9 -7V13H-9Z" class="ic"/><path class="hn-s a-draw" d="M-4 2 -1 5 5 -2" pathLength="1"/>',
+    '<circle r="11" class="ic" opacity=".5"/><circle r="5" class="hn a-pulse"/>',
+    '<path class="ic a-fly" d="M-13 0 13 -9 5 11 1 3Z M1 3 13 -9"/>',
+    '<circle r="12" class="ic"/><path class="hn-s a-draw" d="M-5 0 -1 4 6 -4" pathLength="1"/>'
+  ];
+
+  var N = M.length, NS = 'http://www.w3.org/2000/svg';
+  var L, P = [], C = { x: 0, y: 0 };
+  var desk = window.matchMedia('(min-width: 900px)');
+  function layout() {
+    L = desk.matches ? { w: 700, h: 560, rx: 262, ry: 200, nr: 34, ic: 1.05, core: 0.27 } : { w: 400, h: 430, rx: 140, ry: 158, nr: 25, ic: .78, core: 0.2 };
+    svg.setAttribute('viewBox', '0 0 ' + L.w + ' ' + L.h);
+    C = { x: L.w / 2, y: L.h / 2 };
+    P = [];
+    for (var i = 0; i < N; i++) { var a = (-140 + i * 36) * Math.PI / 180; P.push({ x: C.x + L.rx * Math.cos(a), y: C.y + L.ry * Math.sin(a) }); }
+    nodes.forEach(function (n) { n.bg.setAttribute('r', L.nr); n.num.setAttribute('y', L.nr + 14); });
+    core.setAttribute('data-s', L.core);
+  }
+
+  /* строим сцену */
+  var h = '';
+  for (var gx = 0; gx <= 700; gx += 35) h += '<line class="grid-l" x1="' + gx + '" y1="0" x2="' + gx + '" y2="600"/>';
+  for (var gy = 0; gy <= 600; gy += 35) h += '<line class="grid-l" x1="0" y1="' + gy + '" x2="700" y2="' + gy + '"/>';
+  svg.innerHTML = '<g id="g-grid">' + h + '</g><g id="g-sp"></g><g id="g-ln"></g><g id="g-nd"></g><g id="g-core"></g><circle id="pulse" r="5" fill="#E8B04A" opacity="0"/><circle id="pulse-g" r="14" fill="url(#glow)" opacity="0"/>';
+  var gSp = svg.querySelector('#g-sp'), gLn = svg.querySelector('#g-ln'), gNd = svg.querySelector('#g-nd'), gCore = svg.querySelector('#g-core');
+  var pulse = svg.querySelector('#pulse'), pulseG = svg.querySelector('#pulse-g');
+  var spokes = [], links = [], nodes = [];
+  function el(name, cls, parent) { var e = document.createElementNS(NS, name); if (cls) e.setAttribute('class', cls); parent.appendChild(e); return e; }
+  for (var i = 0; i < N; i++) {
+    spokes.push(el('line', 'spoke', gSp));
+    links.push(el('line', 'link', gLn));
+    var g = el('g', 'node', gNd);
+    var bg = el('circle', 'nd-bg', g);
+    var ic = el('g', '', g); ic.innerHTML = ICONS[i];
+    var num = el('text', 'nd-n', g); num.textContent = (i < 9 ? '0' : '') + (i + 1);
+    nodes.push({ g: g, bg: bg, ic: ic, num: num });
+  }
+  var core = el('g', '', gCore);
+  core.innerHTML = '<circle cx="540" cy="465" r="170" fill="url(#glow)" id="c-glow"/><g id="c-ring"><circle cx="540" cy="465" r="182" fill="none" stroke="url(#ring)" stroke-width="60" stroke-dasharray="1144 1" id="c-arc"/></g><rect x="692" y="253" width="60" height="424" rx="30" fill="#F6EEE4"/><circle cx="540" cy="465" r="50" fill="#E8B04A"/>';
+  var cArc = core.querySelector('#c-arc'), cRing = core.querySelector('#c-ring'), cGlow = core.querySelector('#c-glow');
+  layout();
+  desk.addEventListener ? desk.addEventListener('change', function () { layout(); render(true); }) : null;
+
+  /* панель */
+  var pnNum = $('#pn-num'), pnTitle = $('#pn-title'), pnText = $('#pn-text'), pnChip = $('#pn-chip'), pnFact = $('#pn-fact'), pnBody = $('#pn-body');
+  var ticks = $('#ticks'), tickBtns = [];
+  for (var k = 0; k < N; k++) {
+    (function (k) {
+      var b = document.createElement('button');
+      b.setAttribute('aria-label', 'Шаг ' + (k + 1) + ': ' + M[k].t);
+      b.addEventListener('click', function () { goStep(k); });
+      ticks.appendChild(b); tickBtns.push(b);
+    })(k);
+  }
+  var lastS = -99;
+  function setPanel(s) {
+    if (s === lastS) return; lastS = s;
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    if (s < 0) { pnNum.textContent = '00 / 10'; pnTitle.textContent = 'Один день агента'; pnText.textContent = 'Прокрутите вниз: механизм разойдётся на детали, и вы увидите, из чего собран факт.'; pnChip.textContent = 'собранный механизм'; pnFact.hidden = true; }
+    else if (s >= N) { pnNum.textContent = '10 / 10'; pnTitle.textContent = 'Факт готов'; pnText.textContent = 'Детали собраны обратно. Вам остаётся одно сообщение и решение.'; pnChip.textContent = 'факт готов'; pnFact.hidden = false; }
+    else { pnNum.textContent = two(s + 1) + ' / 10'; pnTitle.textContent = M[s].t; pnText.textContent = M[s].d; pnChip.textContent = M[s].s; pnFact.hidden = true; }
+    pnBody.classList.remove('swap'); void pnBody.offsetWidth; pnBody.classList.add('swap');
+    tickBtns.forEach(function (b, i) { b.classList.toggle('on', s >= N || i < s); b.classList.toggle('cur', i === s); });
+  }
+
+  /* прогресс -> кадр */
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function (t) { return t * t * (3 - 2 * t); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var curP = 0;
+  function render(force) {
+    var p = curP;
+    var e = ease(clamp((p - 0.03) / 0.13)) * (1 - ease(clamp((p - 0.86) / 0.11)));
+    var s = p < 0.16 ? -1 : p > 0.84 ? N : Math.min(N - 1, Math.floor((p - 0.16) / 0.68 * N));
+    var f = (s >= 0 && s < N) ? ((p - 0.16) / 0.68 * N - s) : 0;
+    var pos = [];
+    for (var i = 0; i < N; i++) {
+      var x = lerp(C.x, P[i].x, e), y = lerp(C.y, P[i].y, e);
+      pos.push({ x: x, y: y });
+      var n = nodes[i];
+      var sc = (0.35 + 0.65 * e) * (s === i ? 1.22 : 1);
+      var op = e * ((s >= 0 && s < N && s !== i) ? 0.55 : 1);
+      n.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
+      n.g.style.opacity = op.toFixed(3);
+      n.ic.setAttribute('transform', 'scale(' + L.ic + ')');
+      n.g.classList.toggle('act', s === i);
+      n.g.classList.toggle('done', s > i);
+      var sp = spokes[i]; sp.setAttribute('x1', C.x); sp.setAttribute('y1', C.y); sp.setAttribute('x2', x.toFixed(1)); sp.setAttribute('y2', y.toFixed(1)); sp.style.opacity = (e * (s === i ? .9 : .35)).toFixed(3);
+    }
+    for (var j = 0; j < N; j++) {
+      var a = pos[j], b = pos[(j + 1) % N], ln = links[j];
+      ln.setAttribute('x1', a.x.toFixed(1)); ln.setAttribute('y1', a.y.toFixed(1)); ln.setAttribute('x2', b.x.toFixed(1)); ln.setAttribute('y2', b.y.toFixed(1));
+      ln.style.opacity = (j === N - 1 ? 0 : e).toFixed(3);
+      ln.classList.toggle('done', j < N - 1 && (s > j));
+    }
+    /* импульс данных по цепочке */
+    if (s >= 0 && s < N) {
+      var from = s === 0 ? C : pos[s - 1], to = pos[s];
+      var q = ease(clamp(f * 1.15));
+      var px = lerp(from.x, to.x, q), py = lerp(from.y, to.y, q);
+      pulse.setAttribute('cx', px.toFixed(1)); pulse.setAttribute('cy', py.toFixed(1)); pulseG.setAttribute('cx', px.toFixed(1)); pulseG.setAttribute('cy', py.toFixed(1));
+      pulse.style.opacity = pulseG.style.opacity = e.toFixed(2);
+    } else { pulse.style.opacity = pulseG.style.opacity = 0; }
+    /* ядро */
+    var cs = parseFloat(core.getAttribute('data-s')) * lerp(1.5, 1, e);
+    core.setAttribute('transform', 'translate(' + C.x + ' ' + C.y + ') scale(' + cs.toFixed(3) + ') translate(-540 -465)');
+    var da = lerp(1144, 860, e); cArc.setAttribute('stroke-dasharray', da.toFixed(0) + ' ' + (1145 - da).toFixed(0));
+    cRing.setAttribute('transform', 'rotate(' + (p * 1080).toFixed(1) + ' 540 465)');
+    cGlow.style.opacity = (0.35 + 0.65 * clamp((p - 0.88) / 0.06) + (s === 4 || s === 7 ? 0.3 : 0)).toFixed(2);
+    setPanel(s);
+  }
+
+  /* прокрутка */
+  var ticking = false;
+  function onScroll() {
+    var r = section.getBoundingClientRect();
+    var total = section.offsetHeight - window.innerHeight;
+    curP = total > 0 ? clamp(-r.top / total) : 0;
+    render(); ticking = false;
+  }
+  if (debugP !== null) {
+    document.getElementById('hero').style.display = 'none'; document.querySelector('.outro').style.display = 'none';
+    section.style.height = 'auto'; stage.style.position = 'relative'; document.querySelector('.top').style.display = 'none';
+    curP = debugP; render(true);
+    return;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  function goStep(i) {
+    var total = section.offsetHeight - window.innerHeight;
+    var top = section.getBoundingClientRect().top + window.scrollY;
+    var p = 0.16 + (i + 0.5) / N * 0.68;
+    window.scrollTo({ top: top + p * total, behavior: 'smooth' });
+  }
+  function curStep() { return lastS; }
+  $('#next').addEventListener('click', function () { var s = curStep(); goStep(Math.min(N - 1, s + 1)); if (s >= N - 1) window.scrollBy({ top: window.innerHeight * 1.5, behavior: 'smooth' }); });
+  $('#prev').addEventListener('click', function () { var s = curStep(); if (s <= 0) { window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' }); } else goStep(Math.min(N - 1, s) - 1); });
+  document.addEventListener('keydown', function (e) {
+    var r = section.getBoundingClientRect();
+    if (r.top > 0 || r.bottom < window.innerHeight * .5) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' && e.altKey) { e.preventDefault(); $('#next').click(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' && e.altKey) { e.preventDefault(); $('#prev').click(); }
+  });
+})();
+</script>
+</body>
+</html>
