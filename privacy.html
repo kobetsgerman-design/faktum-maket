@@ -589,6 +589,60 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .callout { opacity: 1; } }
 
+/* ==========================================================================
+   Слой «современность»: приёмы, подсмотренные в современных лендингах.
+   Всё на CSS и немного JS, без видео и тяжёлой графики.
+   ========================================================================== */
+
+/* Полоса прогресса чтения над шапкой */
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; pointer-events: none; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--t1), var(--honey)); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Первый экран: два медленных луча света, как у «светящихся» лендингов, но в тёплой палитре */
+.hero__pin::before, .hero__pin::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; top: -30%; height: 160%; width: 38%;
+  background: linear-gradient(100deg, transparent 0%, rgba(232, 176, 74, .2) 50%, transparent 100%);
+  transform: rotate(18deg); opacity: .7; will-change: transform;
+}
+.hero__pin::before { left: -10%; animation: beam 16s ease-in-out infinite alternate; }
+.hero__pin::after { left: 40%; width: 24%; background: linear-gradient(100deg, transparent 0%, rgba(217, 119, 63, .13) 50%, transparent 100%); animation: beam 22s ease-in-out -8s infinite alternate-reverse; }
+@keyframes beam { from { transform: translateX(-12%) rotate(18deg); } to { transform: translateX(42%) rotate(18deg); } }
+
+/* Заголовки раздела: слова появляются по очереди */
+.js .w { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(6px); }
+.js .words.in .w { opacity: 1; transform: none; filter: none; transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); transition-delay: calc(var(--i) * 55ms); }
+
+/* Бегущая строка */
+.ticker { overflow: hidden; border-bottom: 1px solid var(--line); background: var(--paper); padding: 18px 0; }
+.ticker__track { display: flex; align-items: center; gap: 28px; width: max-content; animation: tick 38s linear infinite; }
+.ticker__track span { font: 700 clamp(20px, 3.4vw, 34px)/1 var(--f-head); letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); white-space: nowrap; }
+.ticker__track span:nth-of-type(3n) { color: var(--t1); -webkit-text-stroke: 0; }
+.ticker__track i { width: 8px; height: 8px; border-radius: 50%; background: var(--honey); flex: none; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* Свет следует за курсором по карточкам (только на устройствах с мышью) */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 176, 74, .22), transparent 60%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before { opacity: 1; }
+  .tile.spot:hover, .step.spot:hover { border-color: var(--t2); }
+  .stage { transition: transform .25s ease-out; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+}
+
+@media (max-width: 599px) {
+  .hero__pin::after { display: none; }
+  .ticker { padding: 12px 0; }
+  .ticker__track { animation-duration: 30s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__pin::before, .hero__pin::after, .ticker__track { animation: none; }
+  .js .w { opacity: 1; transform: none; filter: none; }
+  .stage { transform: none !important; }
+}
+
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -855,6 +909,64 @@ a { color: inherit; }
     var m = done.querySelector('.mark');
     requestAnimationFrame(function () { m.classList.add('play'); });
     done.focus();
+  }
+
+  /* ---------- Современный слой: прогресс чтения, слова заголовков, свет по карточкам, наклон знака ---------- */
+  var bar = $('#progress-bar');
+  if (bar) {
+    var queued = false;
+    var upd = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+      queued = false;
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  /* Заголовки h2 разбиваются на слова, слова появляются по очереди */
+  $$('.sec h2').forEach(function (h) {
+    if (h.dataset.words || h.children.length) return;
+    var words = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    words.forEach(function (w, i) {
+      var sp = document.createElement('span');
+      sp.className = 'w';
+      sp.style.setProperty('--i', i);
+      sp.textContent = w;
+      h.appendChild(sp);
+      if (i < words.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+    h.classList.add('words');
+    h.dataset.words = '1';
+    if (reduceMotion || !('IntersectionObserver' in window)) { h.classList.add('in'); return; }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { h.classList.add('in'); io.disconnect(); } });
+    }, { threshold: 0.4 });
+    io.observe(h);
+  });
+
+  /* Свет за курсором и лёгкий наклон знака: только на устройствах с мышью */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduceMotion) {
+    $$('.tile, .step, .row, .notice').forEach(function (c) {
+      c.classList.add('spot');
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    var st = $('#stage');
+    var heroEl = $('.hero__pin');
+    if (st && heroEl) {
+      heroEl.addEventListener('pointermove', function (e) {
+        var r = heroEl.getBoundingClientRect();
+        st.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + 'deg');
+        st.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg');
+      });
+      heroEl.addEventListener('pointerleave', function () { st.style.setProperty('--rx', '0deg'); st.style.setProperty('--ry', '0deg'); });
+    }
   }
 })();
 
