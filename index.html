@@ -647,6 +647,72 @@ a { color: inherit; }
   .stage { transform: none !important; }
 }
 
+/* ==========================================================================
+   Крупная типографика и горизонтальная прокрутка шагов
+   ========================================================================== */
+
+/* --- Крупная фраза: слова проявляются по мере прокрутки --- */
+.manifesto { padding: clamp(72px, 11vw, 160px) 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.manifesto__text {
+  margin-top: 28px; max-width: 18em;
+  font: 700 clamp(30px, 6.4vw, 92px)/1.04 var(--f-head); letter-spacing: -0.035em; color: var(--ink);
+}
+.manifesto__text .mw { opacity: .16; transition: opacity .35s, color .35s; }
+.manifesto__text .mw.on { opacity: 1; }
+.manifesto__text em { font-style: normal; }
+.manifesto__text em .mw.on { color: var(--t1); }
+
+/* --- Шаги: на телефоне и планшете горизонтальная лента с примагничиванием --- */
+.hscroll__pin { position: relative; }
+.hscroll__bar { display: none; }
+@media (max-width: 959px) {
+  .steps {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding: 4px 18px 18px; scrollbar-width: none;
+  }
+  .steps::-webkit-scrollbar { display: none; }
+  .step { flex: 0 0 84%; scroll-snap-align: center; }
+  .step__num { font-size: 12px; }
+}
+
+/* --- Компьютер: секция «приклеивается», шаги едут вбок при прокрутке вниз --- */
+@media (min-width: 960px) {
+  .js .hscroll--on { height: var(--hs-h, 260vh); }
+  .js .hscroll--on .hscroll__pin {
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; padding-top: 70px;
+  }
+  .js .hscroll--on .steps {
+    display: flex; gap: 28px; width: max-content; border: 0; background: transparent; border-radius: 0;
+    padding-inline: max(24px, calc((100vw - var(--container)) / 2));
+    transform: translate3d(var(--hs-x, 0px), 0, 0); will-change: transform;
+  }
+  .js .hscroll--on .step {
+    flex: 0 0 auto; width: min(560px, 62vw); min-height: 380px; position: relative; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 26px; background: var(--paper-2); padding: 40px 40px 44px;
+  }
+  .js .hscroll--on .step + .step { border-left: 1px solid var(--line); }
+  .js .hscroll--on .step:hover { background: var(--paper-2); }
+  /* огромный контурный номер на фоне карточки */
+  .js .hscroll--on .step__num {
+    position: absolute; right: 24px; bottom: -34px; margin: 0;
+    font: 700 clamp(160px, 17vw, 260px)/1 var(--f-head); letter-spacing: -0.06em;
+    color: transparent; -webkit-text-stroke: 1.5px var(--line-strong); opacity: .7; pointer-events: none; user-select: none;
+  }
+  .js .hscroll--on .step h3 { font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -0.03em; margin-bottom: 14px; }
+  .js .hscroll--on .step p { font-size: 17px; max-width: 26em; position: relative; }
+  .js .hscroll--on .step__status { position: relative; }
+  .js .hscroll--on .step__mark { width: 112px; }
+  .js .hscroll--on .hscroll__bar {
+    display: block; width: min(var(--container), 100% - 48px); height: 3px; margin: 36px auto 0; background: var(--line); border-radius: 3px; overflow: hidden;
+  }
+  .js .hscroll--on .hscroll__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--t1), var(--honey)); transform-origin: 0 50%; transform: scaleX(var(--hs-p, 0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manifesto__text .mw { opacity: 1; transition: none; }
+  .js .hscroll--on { height: auto !important; }
+}
+
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -744,6 +810,14 @@ a { color: inherit; }
       </div>
     </div>
 
+    <!-- ===== Крупная фраза: слова проявляются по мере прокрутки ===== -->
+    <section class="manifesto" id="manifesto" aria-label="Главная мысль">
+      <div class="container">
+        <p class="label"><b>00</b>Главное</p>
+        <p class="manifesto__text" id="manifesto-text">Чат-бот отвечает на вопросы. Агент берёт задачу, проходит свой круг и приносит <em>факт</em> — с доказательством.</p>
+      </div>
+    </section>
+
     <!-- ===== 4.3. Как работает ===== -->
     <section class="sec" id="how" aria-labelledby="how-title">
       <div class="container">
@@ -751,21 +825,24 @@ a { color: inherit; }
           <p class="label"><b>01</b>Как работает</p>
           <h2 id="how-title">Чат-бот — консультант. Агент — сотрудник</h2>
         </div>
-        <ol class="steps">
-          <li class="step reveal">
+      </div>
+      <div class="hscroll" id="hscroll">
+        <div class="hscroll__pin">
+        <ol class="steps" id="steps">
+          <li class="step">
             <div class="step__mark"><svg class="mark mark--axis" viewBox="0 0 100 100" role="img" aria-label="Шаг 1: только ось"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
             <span class="step__num">01</span>
             <h3>Задача</h3>
             <p>Вы один раз объясняете, что и как проверять: кассу с банком, сроки на складе, фотоотчёты точек.</p>
           </li>
-          <li class="step reveal" style="--d:100ms">
+          <li class="step">
             <div class="step__mark"><svg class="mark mark--work" viewBox="0 0 100 100" role="img" aria-label="Шаг 2: ось и вращающееся кольцо — агент работает"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
             <span class="step__num">02</span>
             <h3>Цикл</h3>
             <p>Агент сам заходит в ваши системы и таблицы и сверяет данные по вашим правилам каждый день.</p>
             <span class="step__status">агент работает</span>
           </li>
-          <li class="step reveal" style="--d:200ms">
+          <li class="step">
             <div class="step__mark"><svg class="mark mark--full mark--onview" viewBox="0 0 100 100" role="img" aria-label="Шаг 3: ось, кольцо и медовая точка — факт готов"><g class="mark__ring-g"><circle class="mark__ring" cx="50" cy="50" r="27" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="134.7 34.9" transform="rotate(37 50 50)"/></g><rect class="mark__axis" x="45.5" y="8" width="9" height="84" rx="4.5" fill="#2A1E17"/><circle class="mark__dot" cx="77" cy="50" r="7" fill="#E8B04A"/></svg></div>
             <span class="step__num">03</span>
             <h3>Факт</h3>
@@ -773,6 +850,8 @@ a { color: inherit; }
             <span class="step__status">факт готов</span>
           </li>
         </ol>
+        <div class="hscroll__bar" aria-hidden="true"><i id="hs-bar"></i></div>
+        </div>
       </div>
     </section>
 
@@ -1261,6 +1340,69 @@ a { color: inherit; }
       });
       heroEl.addEventListener('pointerleave', function () { st.style.setProperty('--rx', '0deg'); st.style.setProperty('--ry', '0deg'); });
     }
+  }
+
+  /* ---------- Крупная фраза: слова проявляются по мере прокрутки ---------- */
+  var man = $('#manifesto-text');
+  var manWords = [];
+  if (man) {
+    var wrap = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var sp = document.createElement('span');
+            sp.className = 'mw';
+            sp.textContent = part;
+            manWords.push(sp);
+            frag.appendChild(sp);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { wrap(n); }
+      });
+    };
+    wrap(man);
+    var paintMan = function () {
+      if (reduceMotion) { manWords.forEach(function (w) { w.classList.add('on'); }); return; }
+      var r = man.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+      var n = Math.round(Math.max(0, Math.min(1, p)) * manWords.length);
+      manWords.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    window.addEventListener('scroll', paintMan, { passive: true });
+    window.addEventListener('resize', paintMan);
+    paintMan();
+  }
+
+  /* ---------- Шаги: на компьютере прокрутка вниз двигает ленту вбок ---------- */
+  var hs = $('#hscroll');
+  var hsSteps = $('#steps');
+  if (hs && hsSteps && !reduceMotion) {
+    var desk = window.matchMedia('(min-width: 960px)');
+    var dist = 0;
+    var measure = function () {
+      if (!desk.matches) { hs.classList.remove('hscroll--on'); hs.style.removeProperty('--hs-h'); hsSteps.style.removeProperty('--hs-x'); return; }
+      hs.classList.add('hscroll--on');
+      dist = Math.max(0, hsSteps.scrollWidth - window.innerWidth);
+      hs.style.setProperty('--hs-h', (dist + window.innerHeight) + 'px');
+      moveHs();
+    };
+    var moveHs = function () {
+      if (!hs.classList.contains('hscroll--on')) return;
+      var r = hs.getBoundingClientRect();
+      var total = hs.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
+      hsSteps.style.setProperty('--hs-x', (-p * dist).toFixed(1) + 'px');
+      hs.style.setProperty('--hs-p', p.toFixed(3));
+    };
+    window.addEventListener('scroll', moveHs, { passive: true });
+    window.addEventListener('resize', measure);
+    if (desk.addEventListener) desk.addEventListener('change', measure);
+    window.addEventListener('load', measure);
+    measure();
   }
 })();
 
